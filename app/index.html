@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-      addEventListener('load', function () { (function(){return new Promise(function(){})})('service-worker.js').catch(function (e) { console.warn('Service worker:', e); }); });
+      addEventListener('load', function () { navigator.serviceWorker.register('service-worker.js').catch(function (e) { console.warn('Service worker:', e); }); });
     }
   </script>
   <!-- PWA:fim -->
@@ -28,7 +28,7 @@
   <header id="top">
     <button class="icon-btn" id="btn-tree" title="Arquivos (Ctrl+B)" aria-label="Mostrar ou esconder arquivos">☰</button>
     <button class="proj-name" id="proj-name" title="Trocar de projeto">Mini SK</button>
-    <span class="versao-chip" id="versao-chip" title="Versão do Mini SK">v13/12-E</span>
+    <span class="versao-chip" id="versao-chip" title="Versão do Mini SK">v16/12-L</span>
     <span class="save-ind" id="save-ind" aria-live="polite"></span>
     <button class="icon-btn rolar" id="top-esq" title="Ver os botões da esquerda" aria-label="Rolar para a esquerda">◀</button>
     <nav class="top-tools" aria-label="Painéis">
@@ -163,8 +163,13 @@
 <script src="js/98h-suas.js"></script>
 <script src="js/lib/oficina-motor.js"></script>
 <script src="js/lib/receitas-prontas.js"></script>
-<script src="js/98i-oficina.js"></script>
+<script src="js/lib/receitas-leitor.js"></script>
+<script src="js/lib/receitas-guardar.js"></script>
+  <script src="js/98i-oficina.js"></script>
 <script src="js/98j-banco-playground.js"></script>
+  <script src="js/98k-versao-pronta.js"></script>
+  <script src="js/lib/junto-app-src.js"></script>
+  <script src="js/98l-juntar.js"></script>
   <script src="js/lib/tabelas-apps-sql.js"></script>
   <script src="js/87-banco.js"></script>
   <script src="js/87b-esquema.js"></script>
@@ -176,6 +181,8 @@
   <script src="js/lib/voz-conversa.js"></script>
   <script src="js/81c-saldo-voz.js"></script>
   <script src="js/99-app.js"></script>
+  <script src="js/99b-ia-flutuante.js"></script>
+  <script src="js/99c-criar-com-ia.js"></script>
 <script>window.TEMA_APP = { id: 'minisk', barra: '#top', padrao: 'escuro', classe: 'icon-btn', antesDe: '#top-dir', cores: {
   escuro: null,
   claro: { '--bg': '#f5f7fb', '--bg2': '#ffffff', '--bg3': '#eef2f8', '--line': '#d2dae7', '--line2': '#b9c4d6', '--tx': '#17202f', '--mut': '#58657c', '--acc': '#2563eb', '--acc2': '#1d4ed8', '--ok': '#15803d', '--warn': '#a15c00', '--bad': '#c0262d' },

@@ -224,7 +224,7 @@
       "nome": "Mini SK",
       "desc": "",
       "on": true,
-      "icone": "app/icons/icon.svg"
+      "icone": "app/icons/icon-192.png"
     },
     {
       "path": "electron/navegador.html",

@@ -1,11 +1,11 @@
 # 🧬 Receita para recriar: Mini SK
 
-_Gerada sem IA, lendo 159 arquivo(s). Serve para remontar este app como HTML modular — com qualquer IA, um arquivo por vez._
+_Gerada sem IA, lendo 167 arquivo(s). Serve para remontar este app como HTML modular — com qualquer IA, um arquivo por vez._
 
 ## 1. O que é
 
 - **Nome:** Mini SK
-- **Partes de código:** 142 (33 tela, 107 logica, 1 servidor, 0 dados, 1 estilo)
+- **Partes de código:** 149 (33 tela, 114 logica, 1 servidor, 0 dados, 1 estilo)
 - **Tem servidor (rotas /api):** sim — veja o passo do servidor
 - **Peças de fora (bibliotecas):**  + JSON.stringify(principal) + ,  + q + u + q + , child_process, crypto, electron, fs, http, msedge-tts, net, os, path, react, react-dom, sk-mod:, url, wouter, ws
 
@@ -84,11 +84,16 @@ js/98-98h-suas.js     ← Mini SK — 98h-suas.js (09/12) · ⭐ SUAS FERRAMENTA
 js/98-98i-oficina.js  ← Mini SK — 98i-oficina.js · ⚖️ OFICINA (11/12-B) Tudo num lugar, DENTRO (era app/js/98i-oficina.js)
 js/98-sk-banco.js     ← logica (era app/js/lib/sk-banco.js)
 js/98-98j-banco-playground.js← Mini SK — 98j-banco-playground.js (13/12-D) 🗄 Banco + 🔐 Cofre para o (era app/js/98j-banco-playground.js)
+js/98-98k-versao-pronta.js← Mini SK — 98k-versao-pronta.js (15/12-G) · 📦 VERSÃO PRONTA DO 🧩 MONT (era app/js/98k-versao-pronta.js)
+js/98-98l-juntar.js   ← Mini SK — 98l-juntar.js (15/12-H) · 🧱 JUNTAR DE VERDADE (molde Caça-B (era app/js/98l-juntar.js)
+js/98-99b-ia-flutuante.js← Mini SK — 99b-ia-flutuante.js (16/12) 🤖 BOTÃOZINHO FIXO DA IA: fica s (era app/js/99b-ia-flutuante.js)
+js/98-99c-criar-com-ia.js← Mini SK — 99c-criar-com-ia.js (16/12) ✨ CRIAR PROJETO DO ZERO COM A IA (era app/js/99c-criar-com-ia.js)
 js/98-banco-kit.js    ← Kit do banco que o Mini SK põe nos projetos (banco/conta.js e banco/en (era app/js/lib/banco-kit.js)
 js/98-cofre-arquivo.js← 🔐 Arquivo de chaves do Maikon — o MESMO formato no Mini SK, no Meu Ch (era app/js/lib/cofre-arquivo.js)
 js/98-expo-core.js    ← expo-core.js — ☁️ Consertar um projeto EXPO para gerar APK pelo EAS Us (era app/js/lib/expo-core.js)
 js/98-ferr-embutidas.js← Ferramentas do Mini SK embutidas (gerado). Só é carregado quando o Min (era app/js/lib/ferr-embutidas.js)
 js/98-guia-maikon.js  ← 🧭 Guia das ferramentas do Maikon — o MESMO texto em todos os apps (Mi (era app/js/lib/guia-maikon.js)
+js/98-junto-app-src.js← o motor (js/app.js) do 🧱 app juntado (era app/js/lib/junto-app-src.js)
 js/98-analise.js      ← Laboratório — 30-analise.js: lê o projeto INTEIRO (vários arquivos ou  (era app/js/lib/lab/30-analise.js)
 js/98-comparar.js     ← Laboratório — 50-comparar.js: ⚖️ A (o que funciona) × B (o que não fun (era app/js/lib/lab/50-comparar.js)
 js/98-nome-por-dentro.js← nome-por-dentro.js (13/12-A) · 🏷 dá nome certo para arquivo de nome a (era app/js/lib/nome-por-dentro.js)
@@ -99,6 +104,8 @@ js/98-projetos.js     ← Picotador — 20-projetos.js: backup de tudo / projeto
 js/98-mensagens.js    ← Picotador — 30-mensagens.js: escolher a conversa, marcar só o pedaço q (era app/js/lib/picotador/30-mensagens.js)
 js/98-plano-core.js   ← logica (era app/js/lib/plano-core.js)
 js/98-receita-core.js ← receita-core.js — 🧬 Receita para recriar um projeto (sem IA). Lê os a (era app/js/lib/receita-core.js)
+js/98-receitas-guardar.js← 💾 GUARDAR E PUXAR AS RECEITAS — igual no AI Studio, no Caça-Bug, no M (era app/js/lib/receitas-guardar.js)
+js/98-receitas-leitor.js← receitas-leitor.js (13/12-A) · 📜 lê receita de QUALQUER jeito que a I (era app/js/lib/receitas-leitor.js)
 js/98-receitas-prontas.js← Mini SK — receitas prontas (dados) (era app/js/lib/receitas-prontas.js)
 js/98-saldo-comum.js  ← 💳 SALDO E PREÇO — comum ao AI Studio e ao Meu Chat (05/12) - Você col (era app/js/lib/saldo-comum.js)
 js/98-selar.js        ← Mini SK — js/lib/selar.js "Tranca" um segredo do jeito que o GitHub ex (era app/js/lib/selar.js)
@@ -230,78 +237,85 @@ js/99-app.js          ← o último: monta a tela com o que embarcou
 | 68 | `app/js/98i-oficina.js` | `js/98-98i-oficina.js` | logica | Mini SK — 98i-oficina.js · ⚖️ OFICINA (11/12-B) Tudo num lugar, DENTRO do Mini SK (sem jan | — |
 | 69 | `app/js/lib/sk-banco.js` | `js/98-sk-banco.js` | logica | uid, abrirIDB, ponte, chamar | — |
 | 70 | `app/js/98j-banco-playground.js` | `js/98-98j-banco-playground.js` | logica | Mini SK — 98j-banco-playground.js (13/12-D) 🗄 Banco + 🔐 Cofre para os apps do ▶️ Playgro | sk-banco.js, sk-banco.js |
-| 71 | `app/js/99-app.js` | css/app.css | logica | Mini SK — 99-app.js Junta tudo: barra de cima, gavetas (Arquivos à esquerda; IA, Busca, Ch | estilo.css, app.js |
-| 72 | `app/js/lib/banco-kit.js` | `js/98-banco-kit.js` | logica | Kit do banco que o Mini SK põe nos projetos (banco/conta.js e banco/entrar.js). Gerado em  | — |
-| 73 | `app/js/lib/cofre-arquivo.js` | `js/98-cofre-arquivo.js` | logica | 🔐 Arquivo de chaves do Maikon — o MESMO formato no Mini SK, no Meu Chat e no que vier dep | — |
-| 74 | `app/js/lib/expo-core.js` | `js/98-expo-core.js` | logica | expo-core.js — ☁️ Consertar um projeto EXPO para gerar APK pelo EAS Usado pelo Caça-Bug (D | app.json |
-| 75 | `app/js/lib/ferr-embutidas.js` | `js/98-ferr-embutidas.js` | logica | Ferramentas do Mini SK embutidas (gerado). Só é carregado quando o Mini SK abre fora de um | — |
-| 76 | `app/js/lib/guia-maikon.js` | `js/98-guia-maikon.js` | logica | 🧭 Guia das ferramentas do Maikon — o MESMO texto em todos os apps (Mini SK, Meu Chat…). A | — |
-| 77 | `app/js/lib/lab/30-analise.js` | `js/98-analise.js` | logica | Laboratório — 30-analise.js: lê o projeto INTEIRO (vários arquivos ou um HTML só) e descob | — |
-| 78 | `app/js/lib/lab/50-comparar.js` | `js/98-comparar.js` | logica | Laboratório — 50-comparar.js: ⚖️ A (o que funciona) × B (o que não funciona), lado a lado. | — |
-| 79 | `app/js/lib/nome-por-dentro.js` | `js/98-nome-por-dentro.js` | logica | nome-por-dentro.js (13/12-A) · 🏷 dá nome certo para arquivo de nome aleatório "file_123.h | — |
-| 80 | `app/js/lib/oficina-motor.js` | `js/98-oficina-motor.js` | logica | Mini SK — oficina-motor.js (gerado): o motor do processo da Oficina SK (ler PDF/Word + sep | — |
-| 81 | `app/js/lib/picotador/00-base.js` | `js/98-base.js` | logica | Picotador — 00-base.js: peças comuns (tela, avisos, baixar, tamanhos) | — |
-| 82 | `app/js/lib/picotador/10-ler.js` | `js/98-ler.js` | logica | Picotador — 10-ler.js: descobre o que é o arquivo e transforma tudo num formato só. Conver | — |
-| 83 | `app/js/lib/picotador/20-projetos.js` | `js/98-projetos.js` | logica | Picotador — 20-projetos.js: backup de tudo / projeto .zip → escolher projetos, refazer o . | — |
-| 84 | `app/js/lib/picotador/30-mensagens.js` | `js/98-mensagens.js` | logica | Picotador — 30-mensagens.js: escolher a conversa, marcar só o pedaço que quer, dividir em  | — |
-| 85 | `app/js/lib/plano-core.js` | `js/98-plano-core.js` | logica | ext, uniq, normRota, arvore | — |
-| 86 | `app/js/lib/receita-core.js` | `js/98-receita-core.js` | logica | receita-core.js — 🧬 Receita para recriar um projeto (sem IA). Lê os arquivos, descobre o  | a.js, …, app.css |
-| 87 | `app/js/lib/receitas-prontas.js` | `js/98-receitas-prontas.js` | logica | Mini SK — receitas prontas (dados) | — |
-| 88 | `app/js/lib/saldo-comum.js` | `js/98-saldo-comum.js` | logica | 💳 SALDO E PREÇO — comum ao AI Studio e ao Meu Chat (05/12) - Você coloca QUANTO DE CRÉDIT | — |
-| 89 | `app/js/lib/selar.js` | `js/98-selar.js` | logica | Mini SK — js/lib/selar.js "Tranca" um segredo do jeito que o GitHub exige para guardar em  | — |
-| 90 | `app/js/lib/sk-banco-src.js` | `js/98-sk-banco-src.js` | logica | o texto do sk-banco.js, para pôr nos apps do Playground e nos projetos | — |
-| 91 | `app/js/lib/suas/comparador.js` | `js/98-comparador.js` | logica | init, switchTab, setupDragDrop, loadZip | — |
-| 92 | `app/js/lib/suas/corretor.js` | `js/98-corretor.js` | logica | carregarArquivo, analisarECorrigir, injetarNoStyle, log | — |
-| 93 | `app/js/lib/suas/faxina.js` | `js/98-faxina.js` | logica | — | — |
-| 94 | `app/js/lib/suas/laboratorio.js` | `js/98-laboratorio.js` | logica | esc, msg, nome, resumo | — |
-| 95 | `app/js/lib/suas/lista.js` | `js/98-lista.js` | logica | — | — |
-| 96 | `app/js/lib/suas/organizador.js` | `js/98-organizador.js` | logica | fmtB, esc, u16, bytes | — |
-| 97 | `app/js/lib/tabelas-apps-sql.js` | `js/98-tabelas-apps-sql.js` | logica | as 33 tabelas fixas do SK Jurídico + Meu Chat (só cria o que falta, não apaga nada) | — |
-| 98 | `app/js/lib/voz-conversa.js` | `js/98-voz-conversa.js` | logica | 🎙 CONVERSAR POR VOZ — comum ao ⚡ AI Studio e ao 💬 Chat oficial (05/12) Igual ao do juríd | — |
-| 99 | `app/js/tema.js` | `js/98-tema.js` | logica | 🎨 TEMA — trocar as cores do app (18/11). O mesmo arquivo em todos os apps do Maikon. Escu | — |
-| 100 | `electron/faxina.cjs` | `js/98-faxina.js` | logica | 🧹 faxina.cjs — o motor do Faxina PC, já DENTRO do programa (sem Python, sem baixar nada). | — |
-| 101 | `electron/ponte.cjs` | `js/98-ponte.js` | logica | Ponte de arquivos do Mini SK — no PC, o próprio programa liga (no celular, roda no Termux) | — |
-| 102 | `electron/terminal.cjs` | `js/98-terminal.js` | logica | Terminal do computador para o Mini SK — fala o mesmo "idioma" do ttyd (o do Termux), então | — |
-| 103 | `electron/saude.cjs` | `js/98-saude.js` | logica | 🩺 Saúde do computador — para o Mini SK para PC. Mostra, em português simples: espaço nos  | — |
-| 104 | `electron/voz.cjs` | `js/98-voz.js` | logica | 🗣 voz.cjs — a voz Francisco GRÁTIS, já DENTRO do programa do PC (não precisa de Python).  | — |
-| 105 | `electron/main.cjs` | css/app.css | logica | Mini SK para PC — abre o Mini SK numa janela própria e liga, por dentro: - o 💻 Terminal d | ponte.cjs, terminal.cjs, saude.cjs, voz.cjs |
-| 106 | `electron/preload-nav.cjs` | `js/98-preload-nav.js` | logica | 🌐 o Navegador do Mini SK só pode pedir uma coisa ao programa: abrir a página no navegador | — |
-| 107 | `electron/preload.cjs` | `js/98-preload.js` | logica | Conta para o Mini SK que ele está no PC (terminal e ponte já ligados pelo programa) | — |
-| 108 | `app/js/98b-rotas.js` | `js/98-98b-rotas.js` | servidor | Mini SK — 98b-rotas.js  ·  🧭 Mapa de Rotas (tela × servidor × manual) Para o "Failed to f | plano-b.js |
-| 109 | `app/ferramentas/banco-neon.html` | `js/98-banco-neon.js` | tela | Banco de Dados (Neon) — 🗄 Banco de Dados (Neon) v27/11 | — |
-| 110 | `app/ferramentas/cloud/analisador-v2.html` | `js/98-analisador-v2.js` | tela | Analisador Local de Projetos — V2 — Analisador Local de Projetos — V2 | — |
-| 111 | `app/ferramentas/cloud/analisador.html` | `js/98-analisador.js` | tela | Analisador de Projetos — 🔍 Analisador | — |
-| 112 | `app/ferramentas/cloud/caca-sql.html` | `js/98-caca-sql.js` | tela | 🔍 Caça Esquema SQL — 🔍 Caça Esquema SQL | — |
-| 113 | `app/ferramentas/cloud/cofre-config.html` | `js/98-cofre-config.js` | tela | ⚖️ Cofre de Configurações — 🔐 Cofre de Configurações | — |
-| 114 | `app/ferramentas/cloud/colecionador-codigo.html` | `js/98-colecionador-codigo.js` | tela | Colecionador de Código — 📦 Colecionador de Código | — |
-| 115 | `app/ferramentas/cloud/comandos-termux.html` | `js/98-comandos-termux.js` | tela | 📦 Banco de Comandos Termux — 📦 Banco de Comandos Termux | — |
-| 116 | `app/ferramentas/cloud/conversor-imagem.html` | `js/98-conversor-imagem.js` | tela | Conversor de Imagem Econômico — 🖼️ Conversor de Imagem Econômico | — |
-| 117 | `app/ferramentas/cloud/desmontador-backup.html` | `js/98-desmontador-backup.js` | tela | Restaurador Universal — ♻️ Restaurador Universal v21/11-A | — |
-| 118 | `app/ferramentas/cloud/destravar-html.html` | `js/98-destravar-html.js` | tela | 🔓 Destravar HTML — 🔓 Destravar HTML | — |
-| 119 | `app/ferramentas/cloud/detector-api.html` | `js/98-detector-api.js` | tela | Detector e Corretor de API — 🔍 Detector de Problemas de API | — |
-| 120 | `app/ferramentas/cloud/divisor-html.html` | `js/98-divisor-html.js` | tela | Divisor de HTML — ✂️ Divisor de HTML Gigante | — |
-| 121 | `app/ferramentas/cloud/juntador-plus.html` | `js/98-juntador-plus.js` | tela | Juntador de Projetos — Plus — 🔧 Juntador de Projetos — Plus | — |
-| 122 | `app/ferramentas/cloud/juntador.html` | `js/98-juntador.js` | tela | Juntador de Projetos HTML — 🔧 Juntador de Projetos HTML | — |
-| 123 | `app/ferramentas/cloud/leitor-universal.html` | `js/98-leitor-universal.js` | tela | 📂 Leitor Universal de Arquivos — Leitor Universal de Arquivos | — |
-| 124 | `app/ferramentas/cloud/monica-guia.html` | `js/98-monica-guia.js` | tela | API Monica — Guia Visual — 🤖 API Monica — Guia Visual | — |
-| 125 | `app/ferramentas/cloud/monica-passo.html` | `js/98-monica-passo.js` | tela | Guia Monica API - Passo a Passo — 🔑 Guia Monica API | — |
-| 126 | `app/ferramentas/cloud/monta-projeto.html` | `js/98-monta-projeto.js` | tela | Monta Projeto — 🧩 Monta Projeto | — |
-| 127 | `app/ferramentas/cloud/montador-modulos.html` | `js/98-montador-modulos.js` | tela | 🧩 Montador de Módulos — PWA Jurídico — 🧩 Montador de Módulos PWA JURÍDICO — MAIKON CALDE | — |
-| 128 | `app/ferramentas/cloud/oficina-processo.html` | `js/98-oficina-processo.js` | tela | Oficina SK — 📂 ' + e(titulo(r, nome)) + ' | — |
-| 129 | `app/ferramentas/cloud/procurar-substituir.html` | `js/98-procurar-substituir.js` | tela | Procurar e Substituir — 🔍 Procurar e Substituir | — |
-| 130 | `app/ferramentas/cloud/raio-x-pasta.html` | `js/98-raio-x-pasta.js` | tela | Raio-X da Pasta — 🗂 Raio-X da Pasta | — |
-| 131 | `app/ferramentas/cloud/receitas-prontas.html` | `js/98-receitas-prontas.js` | tela | Receitas Prontas — 📜 Receitas Prontas | — |
-| 132 | `app/ferramentas/cloud/sem-chiclete.html` | `js/98-sem-chiclete.js` | tela | Sem Chiclete — tira o esticar sem travar — 🫧 Sem Chiclete | — |
-| 133 | `app/ferramentas/cloud/tsx-para-html.html` | `js/98-tsx-para-html.js` | tela | TSX para HTML — ⚛️ TSX → HTML (teste) | — |
-| 134 | `app/ferramentas/dissecador.html` | `js/98-dissecador.js` | tela | 🔬 Dissecador de Código — 🔬 Dissecador de Código | jszip.min.js |
-| 135 | `app/ferramentas/dividir-juntar.html` | `js/98-dividir-juntar.js` | tela | ✂️ Dividir e Juntar — ✂️ Dividir e 🧩 Juntar | jszip.min.js |
-| 136 | `app/ferramentas/laboratorio-visual.html` | `js/98-laboratorio-visual.js` | tela | 🎯 Tocar e mudar | — |
-| 137 | `app/ferramentas/mapeador.html` | `js/98-mapeador.js` | tela | 🗺 Mapeador de Projeto | jszip.min.js |
-| 138 | `app/ferramentas/meu-projeto.html` | `js/98-meu-projeto.js` | tela | 🚀 Meu Projeto — 🚀 Meu Projeto | jszip.min.js, estilo.css, app.js |
-| 139 | `app/ferramentas/passo-a-passo-neon.html` | `js/98-passo-a-passo-neon.js` | tela | Passo a passo do Neon — 📖 Ligar um projeto ao Neon (passo a passo) | — |
-| 140 | `app/css/app.css` | css/app.css | estilo | 23/11: SEM "ESTICAR IGUAL CHICLETE" — o Android estica a tela quando passa da ponta (e às  | — |
-| 141 | `app/index.html` | `js/98-app.js` | tela | Mini SK | manifest.json, icon-192.png, app.css, 00c-ferr-dentro.js |
-| 142 | `electron/navegador.html` | `js/98-navegador.js` | tela | 🌐 Navegador — Mini SK | — |
+| 71 | `app/js/98k-versao-pronta.js` | `js/98-98k-versao-pronta.js` | logica | Mini SK — 98k-versao-pronta.js (15/12-G) · 📦 VERSÃO PRONTA DO 🧩 MONTAR Depois de 🧩 Mont | manifest.json,  |
+| 72 | `app/js/98l-juntar.js` | `js/98-98l-juntar.js` | logica | Mini SK — 98l-juntar.js (15/12-H) · 🧱 JUNTAR DE VERDADE (molde Caça-Bug) Pega POUCAS ferr | manifest.json, app.css, , app.js |
+| 73 | `app/js/99-app.js` | css/app.css | logica | Mini SK — 99-app.js Junta tudo: barra de cima, gavetas (Arquivos à esquerda; IA, Busca, Ch | estilo.css, app.js |
+| 74 | `app/js/99b-ia-flutuante.js` | `js/98-99b-ia-flutuante.js` | logica | Mini SK — 99b-ia-flutuante.js (16/12) 🤖 BOTÃOZINHO FIXO DA IA: fica sempre na tela, em qu | — |
+| 75 | `app/js/99c-criar-com-ia.js` | `js/98-99c-criar-com-ia.js` | logica | Mini SK — 99c-criar-com-ia.js (16/12) ✨ CRIAR PROJETO DO ZERO COM A IA (igual o "novo app" | — |
+| 76 | `app/js/lib/banco-kit.js` | `js/98-banco-kit.js` | logica | Kit do banco que o Mini SK põe nos projetos (banco/conta.js e banco/entrar.js). Gerado em  | — |
+| 77 | `app/js/lib/cofre-arquivo.js` | `js/98-cofre-arquivo.js` | logica | 🔐 Arquivo de chaves do Maikon — o MESMO formato no Mini SK, no Meu Chat e no que vier dep | — |
+| 78 | `app/js/lib/expo-core.js` | `js/98-expo-core.js` | logica | expo-core.js — ☁️ Consertar um projeto EXPO para gerar APK pelo EAS Usado pelo Caça-Bug (D | app.json |
+| 79 | `app/js/lib/ferr-embutidas.js` | `js/98-ferr-embutidas.js` | logica | Ferramentas do Mini SK embutidas (gerado). Só é carregado quando o Mini SK abre fora de um | — |
+| 80 | `app/js/lib/guia-maikon.js` | `js/98-guia-maikon.js` | logica | 🧭 Guia das ferramentas do Maikon — o MESMO texto em todos os apps (Mini SK, Meu Chat…). A | — |
+| 81 | `app/js/lib/junto-app-src.js` | `js/98-junto-app-src.js` | logica | o motor (js/app.js) do 🧱 app juntado | — |
+| 82 | `app/js/lib/lab/30-analise.js` | `js/98-analise.js` | logica | Laboratório — 30-analise.js: lê o projeto INTEIRO (vários arquivos ou um HTML só) e descob | — |
+| 83 | `app/js/lib/lab/50-comparar.js` | `js/98-comparar.js` | logica | Laboratório — 50-comparar.js: ⚖️ A (o que funciona) × B (o que não funciona), lado a lado. | — |
+| 84 | `app/js/lib/nome-por-dentro.js` | `js/98-nome-por-dentro.js` | logica | nome-por-dentro.js (13/12-A) · 🏷 dá nome certo para arquivo de nome aleatório "file_123.h | — |
+| 85 | `app/js/lib/oficina-motor.js` | `js/98-oficina-motor.js` | logica | Mini SK — oficina-motor.js (gerado): o motor do processo da Oficina SK (ler PDF/Word + sep | — |
+| 86 | `app/js/lib/picotador/00-base.js` | `js/98-base.js` | logica | Picotador — 00-base.js: peças comuns (tela, avisos, baixar, tamanhos) | — |
+| 87 | `app/js/lib/picotador/10-ler.js` | `js/98-ler.js` | logica | Picotador — 10-ler.js: descobre o que é o arquivo e transforma tudo num formato só. Conver | — |
+| 88 | `app/js/lib/picotador/20-projetos.js` | `js/98-projetos.js` | logica | Picotador — 20-projetos.js: backup de tudo / projeto .zip → escolher projetos, refazer o . | — |
+| 89 | `app/js/lib/picotador/30-mensagens.js` | `js/98-mensagens.js` | logica | Picotador — 30-mensagens.js: escolher a conversa, marcar só o pedaço que quer, dividir em  | — |
+| 90 | `app/js/lib/plano-core.js` | `js/98-plano-core.js` | logica | ext, uniq, normRota, arvore | — |
+| 91 | `app/js/lib/receita-core.js` | `js/98-receita-core.js` | logica | receita-core.js — 🧬 Receita para recriar um projeto (sem IA). Lê os arquivos, descobre o  | a.js, …, app.css |
+| 92 | `app/js/lib/receitas-guardar.js` | `js/98-receitas-guardar.js` | logica | 💾 GUARDAR E PUXAR AS RECEITAS — igual no AI Studio, no Caça-Bug, no Mini SK e no Jurídico | — |
+| 93 | `app/js/lib/receitas-leitor.js` | `js/98-receitas-leitor.js` | logica | receitas-leitor.js (13/12-A) · 📜 lê receita de QUALQUER jeito que a IA mandar Aceita: o . | — |
+| 94 | `app/js/lib/receitas-prontas.js` | `js/98-receitas-prontas.js` | logica | Mini SK — receitas prontas (dados) | — |
+| 95 | `app/js/lib/saldo-comum.js` | `js/98-saldo-comum.js` | logica | 💳 SALDO E PREÇO — comum ao AI Studio e ao Meu Chat (05/12) - Você coloca QUANTO DE CRÉDIT | — |
+| 96 | `app/js/lib/selar.js` | `js/98-selar.js` | logica | Mini SK — js/lib/selar.js "Tranca" um segredo do jeito que o GitHub exige para guardar em  | — |
+| 97 | `app/js/lib/sk-banco-src.js` | `js/98-sk-banco-src.js` | logica | o texto do sk-banco.js, para pôr nos apps do Playground e nos projetos | — |
+| 98 | `app/js/lib/suas/comparador.js` | `js/98-comparador.js` | logica | init, switchTab, setupDragDrop, loadZip | — |
+| 99 | `app/js/lib/suas/corretor.js` | `js/98-corretor.js` | logica | carregarArquivo, analisarECorrigir, injetarNoStyle, log | — |
+| 100 | `app/js/lib/suas/faxina.js` | `js/98-faxina.js` | logica | — | — |
+| 101 | `app/js/lib/suas/laboratorio.js` | `js/98-laboratorio.js` | logica | esc, msg, nome, resumo | — |
+| 102 | `app/js/lib/suas/lista.js` | `js/98-lista.js` | logica | — | — |
+| 103 | `app/js/lib/suas/organizador.js` | `js/98-organizador.js` | logica | fmtB, esc, u16, bytes | — |
+| 104 | `app/js/lib/tabelas-apps-sql.js` | `js/98-tabelas-apps-sql.js` | logica | as 33 tabelas fixas do SK Jurídico + Meu Chat (só cria o que falta, não apaga nada) | — |
+| 105 | `app/js/lib/voz-conversa.js` | `js/98-voz-conversa.js` | logica | 🎙 CONVERSAR POR VOZ — comum ao ⚡ AI Studio e ao 💬 Chat oficial (05/12) Igual ao do juríd | — |
+| 106 | `app/js/tema.js` | `js/98-tema.js` | logica | 🎨 TEMA — trocar as cores do app (18/11). O mesmo arquivo em todos os apps do Maikon. Escu | — |
+| 107 | `electron/faxina.cjs` | `js/98-faxina.js` | logica | 🧹 faxina.cjs — o motor do Faxina PC, já DENTRO do programa (sem Python, sem baixar nada). | — |
+| 108 | `electron/ponte.cjs` | `js/98-ponte.js` | logica | Ponte de arquivos do Mini SK — no PC, o próprio programa liga (no celular, roda no Termux) | — |
+| 109 | `electron/terminal.cjs` | `js/98-terminal.js` | logica | Terminal do computador para o Mini SK — fala o mesmo "idioma" do ttyd (o do Termux), então | — |
+| 110 | `electron/saude.cjs` | `js/98-saude.js` | logica | 🩺 Saúde do computador — para o Mini SK para PC. Mostra, em português simples: espaço nos  | — |
+| 111 | `electron/voz.cjs` | `js/98-voz.js` | logica | 🗣 voz.cjs — a voz Francisco GRÁTIS, já DENTRO do programa do PC (não precisa de Python).  | — |
+| 112 | `electron/main.cjs` | css/app.css | logica | Mini SK para PC — abre o Mini SK numa janela própria e liga, por dentro: - o 💻 Terminal d | ponte.cjs, terminal.cjs, saude.cjs, voz.cjs |
+| 113 | `electron/preload-nav.cjs` | `js/98-preload-nav.js` | logica | 🌐 o Navegador do Mini SK só pode pedir uma coisa ao programa: abrir a página no navegador | — |
+| 114 | `electron/preload.cjs` | `js/98-preload.js` | logica | Conta para o Mini SK que ele está no PC (terminal e ponte já ligados pelo programa) | — |
+| 115 | `app/js/98b-rotas.js` | `js/98-98b-rotas.js` | servidor | Mini SK — 98b-rotas.js  ·  🧭 Mapa de Rotas (tela × servidor × manual) Para o "Failed to f | plano-b.js |
+| 116 | `app/ferramentas/banco-neon.html` | `js/98-banco-neon.js` | tela | Banco de Dados (Neon) — 🗄 Banco de Dados (Neon) v27/11 | — |
+| 117 | `app/ferramentas/cloud/analisador-v2.html` | `js/98-analisador-v2.js` | tela | Analisador Local de Projetos — V2 — Analisador Local de Projetos — V2 | — |
+| 118 | `app/ferramentas/cloud/analisador.html` | `js/98-analisador.js` | tela | Analisador de Projetos — 🔍 Analisador | — |
+| 119 | `app/ferramentas/cloud/caca-sql.html` | `js/98-caca-sql.js` | tela | 🔍 Caça Esquema SQL — 🔍 Caça Esquema SQL | — |
+| 120 | `app/ferramentas/cloud/cofre-config.html` | `js/98-cofre-config.js` | tela | ⚖️ Cofre de Configurações — 🔐 Cofre de Configurações | — |
+| 121 | `app/ferramentas/cloud/colecionador-codigo.html` | `js/98-colecionador-codigo.js` | tela | Colecionador de Código — 📦 Colecionador de Código | — |
+| 122 | `app/ferramentas/cloud/comandos-termux.html` | `js/98-comandos-termux.js` | tela | 📦 Banco de Comandos Termux — 📦 Banco de Comandos Termux | — |
+| 123 | `app/ferramentas/cloud/conversor-imagem.html` | `js/98-conversor-imagem.js` | tela | Conversor de Imagem Econômico — 🖼️ Conversor de Imagem Econômico | — |
+| 124 | `app/ferramentas/cloud/desmontador-backup.html` | `js/98-desmontador-backup.js` | tela | Restaurador Universal — ♻️ Restaurador Universal v21/11-A | — |
+| 125 | `app/ferramentas/cloud/destravar-html.html` | `js/98-destravar-html.js` | tela | 🔓 Destravar HTML — 🔓 Destravar HTML | — |
+| 126 | `app/ferramentas/cloud/detector-api.html` | `js/98-detector-api.js` | tela | Detector e Corretor de API — 🔍 Detector de Problemas de API | — |
+| 127 | `app/ferramentas/cloud/divisor-html.html` | `js/98-divisor-html.js` | tela | Divisor de HTML — ✂️ Divisor de HTML Gigante | — |
+| 128 | `app/ferramentas/cloud/juntador-plus.html` | `js/98-juntador-plus.js` | tela | Juntador de Projetos — Plus — 🔧 Juntador de Projetos — Plus | — |
+| 129 | `app/ferramentas/cloud/juntador.html` | `js/98-juntador.js` | tela | Juntador de Projetos HTML — 🔧 Juntador de Projetos HTML | — |
+| 130 | `app/ferramentas/cloud/leitor-universal.html` | `js/98-leitor-universal.js` | tela | 📂 Leitor Universal de Arquivos — Leitor Universal de Arquivos | — |
+| 131 | `app/ferramentas/cloud/monica-guia.html` | `js/98-monica-guia.js` | tela | API Monica — Guia Visual — 🤖 API Monica — Guia Visual | — |
+| 132 | `app/ferramentas/cloud/monica-passo.html` | `js/98-monica-passo.js` | tela | Guia Monica API - Passo a Passo — 🔑 Guia Monica API | — |
+| 133 | `app/ferramentas/cloud/monta-projeto.html` | `js/98-monta-projeto.js` | tela | Monta Projeto — 🧩 Monta Projeto | — |
+| 134 | `app/ferramentas/cloud/montador-modulos.html` | `js/98-montador-modulos.js` | tela | 🧩 Montador de Módulos — PWA Jurídico — 🧩 Montador de Módulos PWA JURÍDICO — MAIKON CALDE | — |
+| 135 | `app/ferramentas/cloud/oficina-processo.html` | `js/98-oficina-processo.js` | tela | Oficina SK — 📂 ' + e(titulo(r, nome)) + ' | — |
+| 136 | `app/ferramentas/cloud/procurar-substituir.html` | `js/98-procurar-substituir.js` | tela | Procurar e Substituir — 🔍 Procurar e Substituir | — |
+| 137 | `app/ferramentas/cloud/raio-x-pasta.html` | `js/98-raio-x-pasta.js` | tela | Raio-X da Pasta — 🗂 Raio-X da Pasta | — |
+| 138 | `app/ferramentas/cloud/receitas-prontas.html` | `js/98-receitas-prontas.js` | tela | Receitas Prontas — 📜 Receitas Prontas | — |
+| 139 | `app/ferramentas/cloud/sem-chiclete.html` | `js/98-sem-chiclete.js` | tela | Sem Chiclete — tira o esticar sem travar — 🫧 Sem Chiclete | — |
+| 140 | `app/ferramentas/cloud/tsx-para-html.html` | `js/98-tsx-para-html.js` | tela | TSX para HTML — ⚛️ TSX → HTML (teste) | — |
+| 141 | `app/ferramentas/dissecador.html` | `js/98-dissecador.js` | tela | 🔬 Dissecador de Código — 🔬 Dissecador de Código | jszip.min.js |
+| 142 | `app/ferramentas/dividir-juntar.html` | `js/98-dividir-juntar.js` | tela | ✂️ Dividir e Juntar — ✂️ Dividir e 🧩 Juntar | jszip.min.js |
+| 143 | `app/ferramentas/laboratorio-visual.html` | `js/98-laboratorio-visual.js` | tela | 🎯 Tocar e mudar | — |
+| 144 | `app/ferramentas/mapeador.html` | `js/98-mapeador.js` | tela | 🗺 Mapeador de Projeto | jszip.min.js |
+| 145 | `app/ferramentas/meu-projeto.html` | `js/98-meu-projeto.js` | tela | 🚀 Meu Projeto — 🚀 Meu Projeto | jszip.min.js, estilo.css, app.js |
+| 146 | `app/ferramentas/passo-a-passo-neon.html` | `js/98-passo-a-passo-neon.js` | tela | Passo a passo do Neon — 📖 Ligar um projeto ao Neon (passo a passo) | — |
+| 147 | `app/css/app.css` | css/app.css | estilo | 23/11: SEM "ESTICAR IGUAL CHICLETE" — o Android estica a tela quando passa da ponta (e às  | — |
+| 148 | `app/index.html` | `js/98-app.js` | tela | Mini SK | manifest.json, icon-192.png, app.css, 00c-ferr-dentro.js |
+| 149 | `electron/navegador.html` | `js/98-navegador.js` | tela | 🌐 Navegador — Mini SK | — |
 
 ## 4. Montar passo a passo (cada bloco é um pedido pronto: 📋 Copiar → colar na IA)
 
@@ -860,11 +874,11 @@ No app original ele tinha estas funções/partes: LISTA, carregar, baixar, tenta
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 67 — `js/98-98i-oficina.js` (era `app/js/98i-oficina.js`, 227 linhas)
+### Passo 67 — `js/98-98i-oficina.js` (era `app/js/98i-oficina.js`, 280 linhas)
 
 ```text
 Crie js/98-98i-oficina.js. Ele faz: Mini SK — 98i-oficina.js · ⚖️ OFICINA (11/12-B) Tudo num lugar, DENTRO do Mini SK (sem janelinha): ⚖️ Processo  — PDF → peças em ordem, limpeza com filtros que têm nome, frases para tirar, ficar só com…, trecho decisivo, busca.
-No app original ele tinha estas funções/partes: abrir, fechar, card, precisaProjeto, telaProcesso, organizar, pintarRes, escolhidos, aplicar, terminalLigado, telaReceitas, zipDoProjeto, escolherArquivos, noTerminal, out, aqui, andar, lado.
+No app original ele tinha estas funções/partes: abrir, fechar, card, precisaProjeto, telaProcesso, organizar, pintarRes, escolhidos, aplicar, terminalLigado, lerMinhas, gravarMinhas, kDe, extDe, serve, usaArquivo, trazerReceitas, telaReceitas.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
@@ -885,7 +899,39 @@ Ele usa o que já foi criado em: js/98-sk-banco.js (pelo APP).
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 70 — `js/98-banco-kit.js` (era `app/js/lib/banco-kit.js`, 6 linhas)
+### Passo 70 — `js/98-98k-versao-pronta.js` (era `app/js/98k-versao-pronta.js`, 153 linhas)
+
+```text
+Crie js/98-98k-versao-pronta.js. Ele faz: Mini SK — 98k-versao-pronta.js (15/12-G) · 📦 VERSÃO PRONTA DO 🧩 MONTAR Depois de 🧩 Montar, o projeto fica com tudo misturado (fontes/, os .js, o hub, os arquivos velhos). Aqui: 📦 Criar a versão pronta → pasta versao-pronta/ LIMPA, só com o que roda:.
+No app original ele tinha estas funções/partes: fichas, ficha, base, peso, familias, nomeApp, indexHTML, esc, pintar, semChiclete, abrir, fechar, criar, ver, baixar, soAPronta, ligar, res.
+Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
+```
+
+### Passo 71 — `js/98-98l-juntar.js` (era `app/js/98l-juntar.js`, 145 linhas)
+
+```text
+Crie js/98-98l-juntar.js. Ele faz: Mini SK — 98l-juntar.js (15/12-H) · 🧱 JUNTAR DE VERDADE (molde Caça-Bug) Pega POUCAS ferramentas (3 a 8 é o ideal) e faz UM app, no visual do Caça-Bug: app-junto/index.html  ← barra de cima + telas + menu embaixo app-junto/css/app.css ← o visual (cores do Caça-Bug), uma vez só.
+No app original ele tinha estas funções/partes: slug, INDEX, converter, telaJS, fichasDisponiveis, juntar, ligar.
+Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
+```
+
+### Passo 72 — `js/98-99b-ia-flutuante.js` (era `app/js/99b-ia-flutuante.js`, 46 linhas)
+
+```text
+Crie js/98-99b-ia-flutuante.js. Ele faz: Mini SK — 99b-ia-flutuante.js (16/12) 🤖 BOTÃOZINHO FIXO DA IA: fica sempre na tela, em qualquer lugar do Mini SK (editor, Playground em tela cheia, Oficina, ferramentas…). Arraste para onde quiser. Tocar = a 🤖 IA abre por cima de tudo · tocar de novo (✖) = fecha.
+No app original ele tinha estas funções/partes: iaAberta, pintar, alternar, criar, por.
+Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
+```
+
+### Passo 73 — `js/98-99c-criar-com-ia.js` (era `app/js/99c-criar-com-ia.js`, 78 linhas)
+
+```text
+Crie js/98-99c-criar-com-ia.js. Ele faz: Mini SK — 99c-criar-com-ia.js (16/12) ✨ CRIAR PROJETO DO ZERO COM A IA (igual o "novo app" da Replit): você conta o app que quer → o Mini SK cria um projeto novo e vazio → manda o pedido para a 🤖 IA, que devolve todos os arquivos (modular) →.
+No app original ele tinha estas funções/partes: PEDIDO, perguntar, criar, botao, colocar.
+Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
+```
+
+### Passo 74 — `js/98-banco-kit.js` (era `app/js/lib/banco-kit.js`, 6 linhas)
 
 ```text
 Crie js/98-banco-kit.js. Ele faz: Kit do banco que o Mini SK põe nos projetos (banco/conta.js e banco/entrar.js). Gerado em 05/12.
@@ -893,7 +939,7 @@ No app original ele tinha estas funções/partes: ler, gravar, semBarra, cfg, co
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 71 — `js/98-cofre-arquivo.js` (era `app/js/lib/cofre-arquivo.js`, 61 linhas)
+### Passo 75 — `js/98-cofre-arquivo.js` (era `app/js/lib/cofre-arquivo.js`, 61 linhas)
 
 ```text
 Crie js/98-cofre-arquivo.js. Ele faz: 🔐 Arquivo de chaves do Maikon — o MESMO formato no Mini SK, no Meu Chat e no que vier depois. Guarda SÓ as chaves (IA, GitHub, Expo, pesquisa e "Minhas chaves"), trancadas com uma senha sua (AES-GCM 256 + PBKDF2 com 250 mil voltas — sem a senha, o arquivo não abre). Assim dá para levar as chaves de um app/aparelho para outro sem passar pelo WhatsApp.
@@ -901,7 +947,7 @@ No app original ele tinha estas funções/partes: b64, deB64, chaveDaSenha, norm
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 72 — `js/98-expo-core.js` (era `app/js/lib/expo-core.js`, 208 linhas)
+### Passo 76 — `js/98-expo-core.js` (era `app/js/lib/expo-core.js`, 208 linhas)
 
 ```text
 Crie js/98-expo-core.js. Ele faz: expo-core.js — ☁️ Consertar um projeto EXPO para gerar APK pelo EAS Usado pelo Caça-Bug (Diagnóstico) e pelo Mini SK (painel ☁️ EAS). Junta o que os geradores antigos faziam separado (app.json, eas.json, autorizações, receita do GitHub) + limpeza da Replit, numa passada só.
@@ -910,7 +956,7 @@ O original usava as bibliotecas fs: em HTML puro, use a versão de CDN (ou faça
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 73 — `js/98-ferr-embutidas.js` (era `app/js/lib/ferr-embutidas.js`, 3 linhas)
+### Passo 77 — `js/98-ferr-embutidas.js` (era `app/js/lib/ferr-embutidas.js`, 3 linhas)
 
 ```text
 Crie js/98-ferr-embutidas.js. Ele faz: Ferramentas do Mini SK embutidas (gerado). Só é carregado quando o Mini SK abre fora de um site.
@@ -918,7 +964,7 @@ No app original ele tinha estas funções/partes: baixar, log, ext, b64, norm, l
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 74 — `js/98-guia-maikon.js` (era `app/js/lib/guia-maikon.js`, 119 linhas)
+### Passo 78 — `js/98-guia-maikon.js` (era `app/js/lib/guia-maikon.js`, 119 linhas)
 
 ```text
 Crie js/98-guia-maikon.js. Ele faz: 🧭 Guia das ferramentas do Maikon — o MESMO texto em todos os apps (Mini SK, Meu Chat…). A IA de cada app lê isto sozinha: assim ela já sabe o que ele tem, para que serve cada coisa, e quando é melhor mandar para outra ferramenta ou "levar para o Claude". Para atualizar: troque este arquivo nos apps (o Claude manda a versão nova junto).
@@ -926,7 +972,15 @@ No app original ele tinha estas funções/partes: resumoParaClaude, esconder.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 75 — `js/98-analise.js` (era `app/js/lib/lab/30-analise.js`, 177 linhas)
+### Passo 79 — `js/98-junto-app-src.js` (era `app/js/lib/junto-app-src.js`, 3 linhas)
+
+```text
+Crie js/98-junto-app-src.js. Ele faz: o motor (js/app.js) do 🧱 app juntado.
+No app original ele tinha estas funções/partes: esc, lerPref, pref, carregarLib, documentoDa, janelaDa, montar, abrir, visiveis, lista, iniciar.
+Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
+```
+
+### Passo 80 — `js/98-analise.js` (era `app/js/lib/lab/30-analise.js`, 177 linhas)
 
 ```text
 Crie js/98-analise.js. Ele faz: Laboratório — 30-analise.js: lê o projeto INTEIRO (vários arquivos ou um HTML só) e descobre: os arquivos, como cada página carrega, as funções (o que fazem, quem chama quem), as ligações entre arquivos, dependências, rotas, e os problemas. O "motor" das funções é o do 🔪 Desmontar.
@@ -934,7 +988,7 @@ No app original ele tinha estas funções/partes: explicar, tipoArq, ehBibliotec
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 76 — `js/98-comparar.js` (era `app/js/lib/lab/50-comparar.js`, 131 linhas)
+### Passo 81 — `js/98-comparar.js` (era `app/js/lib/lab/50-comparar.js`, 131 linhas)
 
 ```text
 Crie js/98-comparar.js. Ele faz: Laboratório — 50-comparar.js: ⚖️ A (o que funciona) × B (o que não funciona), lado a lado. Mostra arquivos novos/sumidos/mudados, as funções que mudaram e os problemas que só existem em B.
@@ -942,7 +996,7 @@ No app original ele tinha estas funções/partes: diff, norm, ladoAlado, lin, ch
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 77 — `js/98-nome-por-dentro.js` (era `app/js/lib/nome-por-dentro.js`, 59 linhas)
+### Passo 82 — `js/98-nome-por-dentro.js` (era `app/js/lib/nome-por-dentro.js`, 59 linhas)
 
 ```text
 Crie js/98-nome-por-dentro.js. Ele faz: nome-por-dentro.js (13/12-A) · 🏷 dá nome certo para arquivo de nome aleatório "file_123.html", "download (3).html", "Pasted-17349…", "a8f3c2e1….jsx", "code.js"… viram o nome que está DENTRO do código: // arquivo: painel.js   ·   <title>Calculadora de prazos</title>   ·   <h1>…</h1>.
@@ -950,7 +1004,7 @@ No app original ele tinha estas funções/partes: Agenda, aleatorio, limpa, deDe
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 78 — `js/98-oficina-motor.js` (era `app/js/lib/oficina-motor.js`, 178 linhas)
+### Passo 83 — `js/98-oficina-motor.js` (era `app/js/lib/oficina-motor.js`, 178 linhas)
 
 ```text
 Crie js/98-oficina-motor.js. Ele faz: Mini SK — oficina-motor.js (gerado): o motor do processo da Oficina SK (ler PDF/Word + separar peças, limpar, datar, ordenar). Mesmo código da Oficina, com um "OF" mínimo.
@@ -958,14 +1012,14 @@ No app original ele tinha estas funções/partes: lerPdf, lerDocx, dataBr, escRe
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 79 — `js/98-base.js` (era `app/js/lib/picotador/00-base.js`, 35 linhas)
+### Passo 84 — `js/98-base.js` (era `app/js/lib/picotador/00-base.js`, 35 linhas)
 
 ```text
 Crie js/98-base.js. Ele faz: Picotador — 00-base.js: peças comuns (tela, avisos, baixar, tamanhos).
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 80 — `js/98-ler.js` (era `app/js/lib/picotador/10-ler.js`, 93 linhas)
+### Passo 85 — `js/98-ler.js` (era `app/js/lib/picotador/10-ler.js`, 93 linhas)
 
 ```text
 Crie js/98-ler.js. Ele faz: Picotador — 10-ler.js: descobre o que é o arquivo e transforma tudo num formato só. Conversa = { titulo, data, origem, mensagens: [{ role: 'user'|'assistant', content }], diario } Projeto  = { name, files: { caminho: { text } | { b64 } }, folders: [] , ...resto do Mini SK }.
@@ -973,7 +1027,7 @@ No app original ele tinha estas funções/partes: ehMsg, doChatGPT, doClaude, do
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 81 — `js/98-projetos.js` (era `app/js/lib/picotador/20-projetos.js`, 82 linhas)
+### Passo 86 — `js/98-projetos.js` (era `app/js/lib/picotador/20-projetos.js`, 82 linhas)
 
 ```text
 Crie js/98-projetos.js. Ele faz: Picotador — 20-projetos.js: backup de tudo / projeto .zip → escolher projetos, refazer o .zip original, separar um backup por projeto e abrir a memória (.sk) de cada um para picotar.
@@ -981,7 +1035,7 @@ No app original ele tinha estas funções/partes: nMem, resumo.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 82 — `js/98-mensagens.js` (era `app/js/lib/picotador/30-mensagens.js`, 129 linhas)
+### Passo 87 — `js/98-mensagens.js` (era `app/js/lib/picotador/30-mensagens.js`, 129 linhas)
 
 ```text
 Crie js/98-mensagens.js. Ele faz: Picotador — 30-mensagens.js: escolher a conversa, marcar só o pedaço que quer, dividir em partes e baixar como memória do Mini SK, texto (.md) ou os códigos (.zip).
@@ -989,7 +1043,7 @@ No app original ele tinha estas funções/partes: tokens, pintar, paraMD, paraMe
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 83 — `js/98-plano-core.js` (era `app/js/lib/plano-core.js`, 171 linhas)
+### Passo 88 — `js/98-plano-core.js` (era `app/js/lib/plano-core.js`, 171 linhas)
 
 ```text
 Crie js/98-plano-core.js. Ele é uma parte de logica do app.
@@ -997,7 +1051,7 @@ No app original ele tinha estas funções/partes: ext, uniq, normRota, arvore, a
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 84 — `js/98-receita-core.js` (era `app/js/lib/receita-core.js`, 139 linhas)
+### Passo 89 — `js/98-receita-core.js` (era `app/js/lib/receita-core.js`, 139 linhas)
 
 ```text
 Crie js/98-receita-core.js. Ele faz: receita-core.js — 🧬 Receita para recriar um projeto (sem IA). Lê os arquivos, descobre o que cada um faz e monta: - RECEITA.md: visão geral, estrutura modular proposta, ordem de montagem e UM PEDIDO PRONTO POR ARQUIVO (para colar em qualquer IA, até as pequenas);.
@@ -1005,7 +1059,23 @@ No app original ele tinha estas funções/partes: slug, base, semExt, uniq, pape
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 85 — `js/98-receitas-prontas.js` (era `app/js/lib/receitas-prontas.js`, 4 linhas)
+### Passo 90 — `js/98-receitas-guardar.js` (era `app/js/lib/receitas-guardar.js`, 128 linhas)
+
+```text
+Crie js/98-receitas-guardar.js. Ele faz: 💾 GUARDAR E PUXAR AS RECEITAS — igual no AI Studio, no Caça-Bug, no Mini SK e no Jurídico (15/12) ☁️ Nuvem: um arquivo só (receitas/minhas-receitas.json) no SEU repositório PRIVADO do GitHub (sk-dados), o mesmo do "☁️ Repositório" dos apps. Qualquer app puxa as mesmas receitas. Mandar e puxar SOMAM: nada some. 📋 Copiar · 📤 Compartilhar · ⬇ Baixar: para quando o celular não deixa baixar.
+No app original ele tinha estas funções/partes: cfg, salvarCfg, temToken, esc, enc, dec, limpo, juntar, base, lerNuvem, mandarNuvem, auto, copiarTexto, copiarVelho, baixar, compartilhar, painel, nomeArq.
+Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
+```
+
+### Passo 91 — `js/98-receitas-leitor.js` (era `app/js/lib/receitas-leitor.js`, 113 linhas)
+
+```text
+Crie js/98-receitas-leitor.js. Ele faz: receitas-leitor.js (13/12-A) · 📜 lê receita de QUALQUER jeito que a IA mandar Aceita: o .json do AI Studio · JSON "torto" da Monica/Claude (com ```json, comentários, vírgula sobrando, aspas curvas, {"receitas":[…]}, "script"/ "codigo"/"content" no lugar de "code") · texto com vários ```python ··· ```.
+No app original ele tinha estas funções/partes: tipo, nomeDe, consertaJSON, deObjeto, deJSON, anda, deBlocos, ler, limpo, juntar.
+Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
+```
+
+### Passo 92 — `js/98-receitas-prontas.js` (era `app/js/lib/receitas-prontas.js`, 13 linhas)
 
 ```text
 Crie js/98-receitas-prontas.js. Ele faz: Mini SK — receitas prontas (dados).
@@ -1013,7 +1083,7 @@ No app original ele tinha estas funções/partes: escolher, abrir_pasta, garanti
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 86 — `js/98-saldo-comum.js` (era `app/js/lib/saldo-comum.js`, 98 linhas)
+### Passo 93 — `js/98-saldo-comum.js` (era `app/js/lib/saldo-comum.js`, 98 linhas)
 
 ```text
 Crie js/98-saldo-comum.js. Ele faz: 💳 SALDO E PREÇO — comum ao AI Studio e ao Meu Chat (05/12) - Você coloca QUANTO DE CRÉDITO pôs em cada IA (ex.: US$ 5 no Claude). - A cada resposta: quanto custou (pelos tokens que a própria IA informa) e QUANTO AINDA RESTA. - 🔄 "Buscar preços de hoje": pega a tabela pública do OpenRouter (sem chave). Se não der, usa a tabela daqui.
@@ -1022,7 +1092,7 @@ Ele chamava estes endereços: https://openrouter.ai/api/v1/models. Em HTML, ligu
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 87 — `js/98-selar.js` (era `app/js/lib/selar.js`, 94 linhas)
+### Passo 94 — `js/98-selar.js` (era `app/js/lib/selar.js`, 94 linhas)
 
 ```text
 Crie js/98-selar.js. Ele faz: Mini SK — js/lib/selar.js "Tranca" um segredo do jeito que o GitHub exige para guardar em Settings → Secrets (libsodium "sealed box"): chave temporária (X25519) + nonce = BLAKE2b(chaveTemp || chaveDoRepo, 24 bytes).
@@ -1030,7 +1100,7 @@ No app original ele tinha estas funções/partes: add64, add64c, compress, blake
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 88 — `js/98-sk-banco-src.js` (era `app/js/lib/sk-banco-src.js`, 3 linhas)
+### Passo 95 — `js/98-sk-banco-src.js` (era `app/js/lib/sk-banco-src.js`, 3 linhas)
 
 ```text
 Crie js/98-sk-banco-src.js. Ele faz: o texto do sk-banco.js, para pôr nos apps do Playground e nos projetos.
@@ -1038,7 +1108,7 @@ No app original ele tinha estas funções/partes: uid, abrirIDB, ponte, chamar, 
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 89 — `js/98-comparador.js` (era `app/js/lib/suas/comparador.js`, 3 linhas)
+### Passo 96 — `js/98-comparador.js` (era `app/js/lib/suas/comparador.js`, 3 linhas)
 
 ```text
 Crie js/98-comparador.js. Ele é uma parte de logica do app.
@@ -1046,7 +1116,7 @@ No app original ele tinha estas funções/partes: init, switchTab, setupDragDrop
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 90 — `js/98-corretor.js` (era `app/js/lib/suas/corretor.js`, 3 linhas)
+### Passo 97 — `js/98-corretor.js` (era `app/js/lib/suas/corretor.js`, 3 linhas)
 
 ```text
 Crie js/98-corretor.js. Ele é uma parte de logica do app.
@@ -1054,7 +1124,7 @@ No app original ele tinha estas funções/partes: carregarArquivo, analisarECorr
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 91 — `js/98-faxina.js` (era `app/js/lib/suas/faxina.js`, 3 linhas)
+### Passo 98 — `js/98-faxina.js` (era `app/js/lib/suas/faxina.js`, 3 linhas)
 
 ```text
 Crie js/98-faxina.js. Ele é uma parte de logica do app.
@@ -1062,7 +1132,7 @@ Ele chamava estes endereços: https://api.github.com. Em HTML, ligue cada um à 
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 92 — `js/98-laboratorio.js` (era `app/js/lib/suas/laboratorio.js`, 3 linhas)
+### Passo 99 — `js/98-laboratorio.js` (era `app/js/lib/suas/laboratorio.js`, 3 linhas)
 
 ```text
 Crie js/98-laboratorio.js. Ele é uma parte de logica do app.
@@ -1071,14 +1141,14 @@ Ele chamava estes endereços: https://generativelanguage.googleapis.com/v1beta/m
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 93 — `js/98-lista.js` (era `app/js/lib/suas/lista.js`, 2 linhas)
+### Passo 100 — `js/98-lista.js` (era `app/js/lib/suas/lista.js`, 2 linhas)
 
 ```text
 Crie js/98-lista.js. Ele é uma parte de logica do app.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 94 — `js/98-organizador.js` (era `app/js/lib/suas/organizador.js`, 3 linhas)
+### Passo 101 — `js/98-organizador.js` (era `app/js/lib/suas/organizador.js`, 3 linhas)
 
 ```text
 Crie js/98-organizador.js. Ele é uma parte de logica do app.
@@ -1086,14 +1156,14 @@ No app original ele tinha estas funções/partes: fmtB, esc, u16, bytes, indice,
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 95 — `js/98-tabelas-apps-sql.js` (era `app/js/lib/tabelas-apps-sql.js`, 3 linhas)
+### Passo 102 — `js/98-tabelas-apps-sql.js` (era `app/js/lib/tabelas-apps-sql.js`, 3 linhas)
 
 ```text
 Crie js/98-tabelas-apps-sql.js. Ele faz: as 33 tabelas fixas do SK Jurídico + Meu Chat (só cria o que falta, não apaga nada).
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 96 — `js/98-voz-conversa.js` (era `app/js/lib/voz-conversa.js`, 202 linhas)
+### Passo 103 — `js/98-voz-conversa.js` (era `app/js/lib/voz-conversa.js`, 202 linhas)
 
 ```text
 Crie js/98-voz-conversa.js. Ele faz: 🎙 CONVERSAR POR VOZ — comum ao ⚡ AI Studio e ao 💬 Chat oficial (05/12) Igual ao do jurídico: botão grandão com as ondas; você fala, ela responde FALANDO (a voz natural do app: Francisco/Francisca ou a melhor do aparelho) e volta a escutar sozinha. Só para quando você diz "pode parar", "chega", "tchau" — ou toca em ⏹.
@@ -1102,7 +1172,7 @@ Ele chamava estes endereços: https://api.groq.com/openai/v1/audio/transcription
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 97 — `js/98-tema.js` (era `app/js/tema.js`, 61 linhas)
+### Passo 104 — `js/98-tema.js` (era `app/js/tema.js`, 61 linhas)
 
 ```text
 Crie js/98-tema.js. Ele faz: 🎨 TEMA — trocar as cores do app (18/11). O mesmo arquivo em todos os apps do Maikon. Escuro (o de sempre) · Claro · Alto contraste (letra bem branca no preto) · Papel (sépia, cansa menos a vista). Cada app diz quais são as cores dele (window.TEMA_APP) e onde fica o botão 🎨. Fica guardado neste aparelho. Não muda nada do projeto, só as cores da tela.
@@ -1110,7 +1180,7 @@ No app original ele tinha estas funções/partes: lerTam, celular, aplicarTam, l
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 98 — `js/98-faxina.js` (era `electron/faxina.cjs`, 276 linhas)
+### Passo 105 — `js/98-faxina.js` (era `electron/faxina.cjs`, 276 linhas)
 
 ```text
 Crie js/98-faxina.js. Ele faz: 🧹 faxina.cjs — o motor do Faxina PC, já DENTRO do programa (sem Python, sem baixar nada). Fica em http://127.0.0.1:7721 e só aceita pedidos deste computador (127.0.0.1) e com o código secreto. REGRAS DE SEGURANÇA (de propósito): • Diagnóstico = só OLHA (ler tamanho, listar). Nunca muda nada.
@@ -1119,7 +1189,7 @@ O original usava as bibliotecas http, fs, path, os, crypto, child_process, elect
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 99 — `js/98-ponte.js` (era `electron/ponte.cjs`, 82 linhas)
+### Passo 106 — `js/98-ponte.js` (era `electron/ponte.cjs`, 82 linhas)
 
 ```text
 Crie js/98-ponte.js. Ele faz: Ponte de arquivos do Mini SK — no PC, o próprio programa liga (no celular, roda no Termux). Leva o projeto da árvore para ~/minisk/NOME e traz de volta o que o terminal criou (dist, arquivos novos…). Só o próprio celular enxerga (127.0.0.1) e só quem tem o código entra.
@@ -1128,7 +1198,7 @@ O original usava as bibliotecas http, fs, path, os: em HTML puro, use a versão 
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 100 — `js/98-terminal.js` (era `electron/terminal.cjs`, 98 linhas)
+### Passo 107 — `js/98-terminal.js` (era `electron/terminal.cjs`, 100 linhas)
 
 ```text
 Crie js/98-terminal.js. Ele faz: Terminal do computador para o Mini SK — fala o mesmo "idioma" do ttyd (o do Termux), então o painel 📱/💻 do Mini SK funciona sem mudar nada. Cada linha que você digita roda como um comando (cmd no Windows). Ctrl+C para o comando que está rodando. "cd" muda de pasta.
@@ -1137,7 +1207,7 @@ O original usava as bibliotecas ws, child_process, path, fs, os: em HTML puro, u
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 101 — `js/98-saude.js` (era `electron/saude.cjs`, 159 linhas)
+### Passo 108 — `js/98-saude.js` (era `electron/saude.cjs`, 159 linhas)
 
 ```text
 Crie js/98-saude.js. Ele faz: 🩺 Saúde do computador — para o Mini SK para PC. Mostra, em português simples: espaço nos discos, memória, o que está usando as portas, as peças instaladas (Node, npm, Git, Ollama), o tamanho das pastas do Mini SK e o que dá para limpar. Também faz cópia de segurança (backup) dos projetos para outra pasta / HD externo.
@@ -1146,7 +1216,7 @@ O original usava as bibliotecas child_process, os, fs, path: em HTML puro, use a
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 102 — `js/98-voz.js` (era `electron/voz.cjs`, 85 linhas)
+### Passo 109 — `js/98-voz.js` (era `electron/voz.cjs`, 85 linhas)
 
 ```text
 Crie js/98-voz.js. Ele faz: 🗣 voz.cjs — a voz Francisco GRÁTIS, já DENTRO do programa do PC (não precisa de Python). Liga sozinha junto com o programa, em http://127.0.0.1:7790 — o mesmo endereço do voz-francisco.py, então os apps (Meu Chat, Assistente Jurídico…) usam igualzinho: ⚙️ → Voz → 🗣 Francisco. Usa a voz do Microsoft Edge (pacote msedge-tts). Precisa de internet. Só aceita pedidos deste PC.
@@ -1155,7 +1225,7 @@ O original usava as bibliotecas http, msedge-tts: em HTML puro, use a versão de
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 103 — `js/98-preload-nav.js` (era `electron/preload-nav.cjs`, 4 linhas)
+### Passo 110 — `js/98-preload-nav.js` (era `electron/preload-nav.cjs`, 4 linhas)
 
 ```text
 Crie js/98-preload-nav.js. Ele faz: 🌐 o Navegador do Mini SK só pode pedir uma coisa ao programa: abrir a página no navegador do Windows.
@@ -1163,7 +1233,7 @@ O original usava as bibliotecas electron: em HTML puro, use a versão de CDN (ou
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 104 — `js/98-preload.js` (era `electron/preload.cjs`, 6 linhas)
+### Passo 111 — `js/98-preload.js` (era `electron/preload.cjs`, 6 linhas)
 
 ```text
 Crie js/98-preload.js. Ele faz: Conta para o Mini SK que ele está no PC (terminal e ponte já ligados pelo programa).
@@ -1172,7 +1242,7 @@ O original usava as bibliotecas electron: em HTML puro, use a versão de CDN (ou
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 105 — `js/98-98b-rotas.js` (era `app/js/98b-rotas.js`, 312 linhas)
+### Passo 112 — `js/98-98b-rotas.js` (era `app/js/98b-rotas.js`, 312 linhas)
 
 ```text
 Crie js/98-98b-rotas.js. Ele faz: Mini SK — 98b-rotas.js  ·  🧭 Mapa de Rotas (tela × servidor × manual) Para o "Failed to fetch" / "não encontrado" / tela azul: 1. Acha as CHAMADAS que a tela faz (/api/...), as ROTAS que o servidor tem e as rotas que o MANUAL/plano diz (arquivos .md ou texto colado).
@@ -1181,7 +1251,7 @@ No original isto era SERVIDOR com as rotas GET /y, GET /x. Em HTML, troque por f
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 106 — `js/98-banco-neon.js` (era `app/ferramentas/banco-neon.html`, 581 linhas)
+### Passo 113 — `js/98-banco-neon.js` (era `app/ferramentas/banco-neon.html`, 581 linhas)
 
 ```text
 Crie js/98-banco-neon.js. Ele faz: Banco de Dados (Neon) — 🗄 Banco de Dados (Neon) v27/11.
@@ -1189,7 +1259,7 @@ No app original ele tinha estas funções/partes: vazio, quando, txtHtml, coluna
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 107 — `js/98-analisador-v2.js` (era `app/ferramentas/cloud/analisador-v2.html`, 1482 linhas)
+### Passo 114 — `js/98-analisador-v2.js` (era `app/ferramentas/cloud/analisador-v2.html`, 1482 linhas)
 
 ```text
 Crie js/98-analisador-v2.js. Ele faz: Analisador Local de Projetos — V2 — Analisador Local de Projetos — V2.
@@ -1197,7 +1267,7 @@ No app original ele tinha estas funções/partes: extension, normalize, setStatu
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 108 — `js/98-analisador.js` (era `app/ferramentas/cloud/analisador.html`, 1021 linhas)
+### Passo 115 — `js/98-analisador.js` (era `app/ferramentas/cloud/analisador.html`, 1021 linhas)
 
 ```text
 Crie js/98-analisador.js. Ele faz: Analisador de Projetos — 🔍 Analisador.
@@ -1205,7 +1275,7 @@ No app original ele tinha estas funções/partes: setupEventListeners, mudarPagi
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 109 — `js/98-caca-sql.js` (era `app/ferramentas/cloud/caca-sql.html`, 337 linhas)
+### Passo 116 — `js/98-caca-sql.js` (era `app/ferramentas/cloud/caca-sql.html`, 337 linhas)
 
 ```text
 Crie js/98-caca-sql.js. Ele faz: 🔍 Caça Esquema SQL — 🔍 Caça Esquema SQL.
@@ -1213,7 +1283,7 @@ No app original ele tinha estas funções/partes: processarZip, criarBloco, copi
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 110 — `js/98-cofre-config.js` (era `app/ferramentas/cloud/cofre-config.html`, 636 linhas)
+### Passo 117 — `js/98-cofre-config.js` (era `app/ferramentas/cloud/cofre-config.html`, 636 linhas)
 
 ```text
 Crie js/98-cofre-config.js. Ele faz: ⚖️ Cofre de Configurações — 🔐 Cofre de Configurações.
@@ -1221,7 +1291,7 @@ No app original ele tinha estas funções/partes: init, salvar, render, renderTa
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 111 — `js/98-colecionador-codigo.js` (era `app/ferramentas/cloud/colecionador-codigo.html`, 588 linhas)
+### Passo 118 — `js/98-colecionador-codigo.js` (era `app/ferramentas/cloud/colecionador-codigo.html`, 588 linhas)
 
 ```text
 Crie js/98-colecionador-codigo.js. Ele faz: Colecionador de Código — 📦 Colecionador de Código.
@@ -1229,7 +1299,7 @@ No app original ele tinha estas funções/partes: adicionarArquivos, renderLista
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 112 — `js/98-comandos-termux.js` (era `app/ferramentas/cloud/comandos-termux.html`, 307 linhas)
+### Passo 119 — `js/98-comandos-termux.js` (era `app/ferramentas/cloud/comandos-termux.html`, 307 linhas)
 
 ```text
 Crie js/98-comandos-termux.js. Ele faz: 📦 Banco de Comandos Termux — 📦 Banco de Comandos Termux.
@@ -1237,7 +1307,7 @@ No app original ele tinha estas funções/partes: copiar, filtrar.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 113 — `js/98-conversor-imagem.js` (era `app/ferramentas/cloud/conversor-imagem.html`, 476 linhas)
+### Passo 120 — `js/98-conversor-imagem.js` (era `app/ferramentas/cloud/conversor-imagem.html`, 476 linhas)
 
 ```text
 Crie js/98-conversor-imagem.js. Ele faz: Conversor de Imagem Econômico — 🖼️ Conversor de Imagem Econômico.
@@ -1245,21 +1315,21 @@ No app original ele tinha estas funções/partes: carregarImagem, setModo, proce
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 114 — `js/98-desmontador-backup.js` (era `app/ferramentas/cloud/desmontador-backup.html`, 626 linhas)
+### Passo 121 — `js/98-desmontador-backup.js` (era `app/ferramentas/cloud/desmontador-backup.html`, 626 linhas)
 
 ```text
 Crie js/98-desmontador-backup.js. Ele faz: Restaurador Universal — ♻️ Restaurador Universal v21/11-A.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 115 — `js/98-destravar-html.js` (era `app/ferramentas/cloud/destravar-html.html`, 195 linhas)
+### Passo 122 — `js/98-destravar-html.js` (era `app/ferramentas/cloud/destravar-html.html`, 195 linhas)
 
 ```text
 Crie js/98-destravar-html.js. Ele faz: 🔓 Destravar HTML — 🔓 Destravar HTML.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 116 — `js/98-detector-api.js` (era `app/ferramentas/cloud/detector-api.html`, 659 linhas)
+### Passo 123 — `js/98-detector-api.js` (era `app/ferramentas/cloud/detector-api.html`, 659 linhas)
 
 ```text
 Crie js/98-detector-api.js. Ele faz: Detector e Corretor de API — 🔍 Detector de Problemas de API.
@@ -1267,7 +1337,7 @@ No app original ele tinha estas funções/partes: analisarCodigo, mostrarResulta
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 117 — `js/98-divisor-html.js` (era `app/ferramentas/cloud/divisor-html.html`, 718 linhas)
+### Passo 124 — `js/98-divisor-html.js` (era `app/ferramentas/cloud/divisor-html.html`, 718 linhas)
 
 ```text
 Crie js/98-divisor-html.js. Ele faz: Divisor de HTML — ✂️ Divisor de HTML Gigante.
@@ -1275,7 +1345,7 @@ No app original ele tinha estas funções/partes: estimarPartes, setModo, setPro
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 118 — `js/98-juntador-plus.js` (era `app/ferramentas/cloud/juntador-plus.html`, 335 linhas)
+### Passo 125 — `js/98-juntador-plus.js` (era `app/ferramentas/cloud/juntador-plus.html`, 335 linhas)
 
 ```text
 Crie js/98-juntador-plus.js. Ele faz: Juntador de Projetos — Plus — 🔧 Juntador de Projetos — Plus.
@@ -1283,7 +1353,7 @@ No app original ele tinha estas funções/partes: esc, fmt, ICO, por, adicionar,
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 119 — `js/98-juntador.js` (era `app/ferramentas/cloud/juntador.html`, 457 linhas)
+### Passo 126 — `js/98-juntador.js` (era `app/ferramentas/cloud/juntador.html`, 457 linhas)
 
 ```text
 Crie js/98-juntador.js. Ele faz: Juntador de Projetos HTML — 🔧 Juntador de Projetos HTML.
@@ -1291,7 +1361,7 @@ No app original ele tinha estas funções/partes: adicionarArquivos, renderLista
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 120 — `js/98-leitor-universal.js` (era `app/ferramentas/cloud/leitor-universal.html`, 1264 linhas)
+### Passo 127 — `js/98-leitor-universal.js` (era `app/ferramentas/cloud/leitor-universal.html`, 1264 linhas)
 
 ```text
 Crie js/98-leitor-universal.js. Ele faz: 📂 Leitor Universal de Arquivos — Leitor Universal de Arquivos.
@@ -1299,7 +1369,7 @@ No app original ele tinha estas funções/partes: processFile, detectFormat, ren
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 121 — `js/98-monica-guia.js` (era `app/ferramentas/cloud/monica-guia.html`, 345 linhas)
+### Passo 128 — `js/98-monica-guia.js` (era `app/ferramentas/cloud/monica-guia.html`, 345 linhas)
 
 ```text
 Crie js/98-monica-guia.js. Ele faz: API Monica — Guia Visual — 🤖 API Monica — Guia Visual.
@@ -1307,7 +1377,7 @@ No app original ele tinha estas funções/partes: renderModelos, selecionarModel
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 122 — `js/98-monica-passo.js` (era `app/ferramentas/cloud/monica-passo.html`, 693 linhas)
+### Passo 129 — `js/98-monica-passo.js` (era `app/ferramentas/cloud/monica-passo.html`, 693 linhas)
 
 ```text
 Crie js/98-monica-passo.js. Ele faz: Guia Monica API - Passo a Passo — 🔑 Guia Monica API.
@@ -1315,7 +1385,7 @@ No app original ele tinha estas funções/partes: trocarAba.
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 123 — `js/98-monta-projeto.js` (era `app/ferramentas/cloud/monta-projeto.html`, 341 linhas)
+### Passo 130 — `js/98-monta-projeto.js` (era `app/ferramentas/cloud/monta-projeto.html`, 341 linhas)
 
 ```text
 Crie js/98-monta-projeto.js. Ele faz: Monta Projeto — 🧩 Monta Projeto.
@@ -1323,7 +1393,7 @@ No app original ele tinha estas funções/partes: esc, limpa, ehTexto, por, extr
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 124 — `js/98-montador-modulos.js` (era `app/ferramentas/cloud/montador-modulos.html`, 637 linhas)
+### Passo 131 — `js/98-montador-modulos.js` (era `app/ferramentas/cloud/montador-modulos.html`, 637 linhas)
 
 ```text
 Crie js/98-montador-modulos.js. Ele faz: 🧩 Montador de Módulos — PWA Jurídico — 🧩 Montador de Módulos PWA JURÍDICO — MAIKON CALDEIRA.
@@ -1331,7 +1401,7 @@ No app original ele tinha estas funções/partes: getModules, setModules, getSel
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 125 — `js/98-oficina-processo.js` (era `app/ferramentas/cloud/oficina-processo.html`, 498 linhas)
+### Passo 132 — `js/98-oficina-processo.js` (era `app/ferramentas/cloud/oficina-processo.html`, 498 linhas)
 
 ```text
 Crie js/98-oficina-processo.js. Ele faz: Oficina SK — 📂 ' + e(titulo(r, nome)) + '.
@@ -1339,7 +1409,7 @@ No app original ele tinha estas funções/partes: lerPdf, lerDocx, dataBr, escRe
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 126 — `js/98-procurar-substituir.js` (era `app/ferramentas/cloud/procurar-substituir.html`, 710 linhas)
+### Passo 133 — `js/98-procurar-substituir.js` (era `app/ferramentas/cloud/procurar-substituir.html`, 710 linhas)
 
 ```text
 Crie js/98-procurar-substituir.js. Ele faz: Procurar e Substituir — 🔍 Procurar e Substituir.
@@ -1347,7 +1417,7 @@ No app original ele tinha estas funções/partes: trocarAba, preencherAtalho, co
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 127 — `js/98-raio-x-pasta.js` (era `app/ferramentas/cloud/raio-x-pasta.html`, 236 linhas)
+### Passo 134 — `js/98-raio-x-pasta.js` (era `app/ferramentas/cloud/raio-x-pasta.html`, 236 linhas)
 
 ```text
 Crie js/98-raio-x-pasta.js. Ele faz: Raio-X da Pasta — 🗂 Raio-X da Pasta.
@@ -1355,7 +1425,7 @@ No app original ele tinha estas funções/partes: esc, fmt, pausa, indiceZip, u6
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 128 — `js/98-receitas-prontas.js` (era `app/ferramentas/cloud/receitas-prontas.html`, 32 linhas)
+### Passo 135 — `js/98-receitas-prontas.js` (era `app/ferramentas/cloud/receitas-prontas.html`, 32 linhas)
 
 ```text
 Crie js/98-receitas-prontas.js. Ele faz: Receitas Prontas — 📜 Receitas Prontas.
@@ -1363,7 +1433,7 @@ No app original ele tinha estas funções/partes: escolher, abrir_pasta, garanti
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 129 — `js/98-sem-chiclete.js` (era `app/ferramentas/cloud/sem-chiclete.html`, 206 linhas)
+### Passo 136 — `js/98-sem-chiclete.js` (era `app/ferramentas/cloud/sem-chiclete.html`, 206 linhas)
 
 ```text
 Crie js/98-sem-chiclete.js. Ele faz: Sem Chiclete — tira o esticar sem travar — 🫧 Sem Chiclete.
@@ -1371,7 +1441,7 @@ No app original ele tinha estas funções/partes: rola, esc, analisar, consertar
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 130 — `js/98-tsx-para-html.js` (era `app/ferramentas/cloud/tsx-para-html.html`, 254 linhas)
+### Passo 137 — `js/98-tsx-para-html.js` (era `app/ferramentas/cloud/tsx-para-html.html`, 254 linhas)
 
 ```text
 Crie js/98-tsx-para-html.js. Ele faz: TSX para HTML — ⚛️ TSX → HTML (teste).
@@ -1380,7 +1450,7 @@ O original usava as bibliotecas sk-mod:, react-dom, react, wouter: em HTML puro,
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 131 — `js/98-dissecador.js` (era `app/ferramentas/dissecador.html`, 320 linhas)
+### Passo 138 — `js/98-dissecador.js` (era `app/ferramentas/dissecador.html`, 320 linhas)
 
 ```text
 Crie js/98-dissecador.js. Ele faz: 🔬 Dissecador de Código — 🔬 Dissecador de Código.
@@ -1388,7 +1458,7 @@ No app original ele tinha estas funções/partes: aviso, baixar, tamanho, tipoDe
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 132 — `js/98-dividir-juntar.js` (era `app/ferramentas/dividir-juntar.html`, 201 linhas)
+### Passo 139 — `js/98-dividir-juntar.js` (era `app/ferramentas/dividir-juntar.html`, 201 linhas)
 
 ```text
 Crie js/98-dividir-juntar.js. Ele faz: ✂️ Dividir e Juntar — ✂️ Dividir e 🧩 Juntar.
@@ -1396,7 +1466,7 @@ No app original ele tinha estas funções/partes: baixar, log, ext, b64, norm, l
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 133 — `js/98-laboratorio-visual.js` (era `app/ferramentas/laboratorio-visual.html`, 449 linhas)
+### Passo 140 — `js/98-laboratorio-visual.js` (era `app/ferramentas/laboratorio-visual.html`, 449 linhas)
 
 ```text
 Crie js/98-laboratorio-visual.js. Ele faz: 🎯 Tocar e mudar.
@@ -1404,7 +1474,7 @@ No app original ele tinha estas funções/partes: esc, msg, nome, resumo, marcar
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 134 — `js/98-mapeador.js` (era `app/ferramentas/mapeador.html`, 412 linhas)
+### Passo 141 — `js/98-mapeador.js` (era `app/ferramentas/mapeador.html`, 412 linhas)
 
 ```text
 Crie js/98-mapeador.js. Ele faz: 🗺 Mapeador de Projeto.
@@ -1412,7 +1482,7 @@ No app original ele tinha estas funções/partes: redimensionar, norm, dorme, ab
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 135 — `js/98-meu-projeto.js` (era `app/ferramentas/meu-projeto.html`, 252 linhas)
+### Passo 142 — `js/98-meu-projeto.js` (era `app/ferramentas/meu-projeto.html`, 252 linhas)
 
 ```text
 Crie js/98-meu-projeto.js. Ele faz: 🚀 Meu Projeto — 🚀 Meu Projeto.
@@ -1420,23 +1490,23 @@ No app original ele tinha estas funções/partes: aviso, baixar, copiar, abrirDB
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 136 — `js/98-passo-a-passo-neon.js` (era `app/ferramentas/passo-a-passo-neon.html`, 27 linhas)
+### Passo 143 — `js/98-passo-a-passo-neon.js` (era `app/ferramentas/passo-a-passo-neon.html`, 27 linhas)
 
 ```text
 Crie js/98-passo-a-passo-neon.js. Ele faz: Passo a passo do Neon — 📖 Ligar um projeto ao Neon (passo a passo).
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 137 — `js/98-app.js` (era `app/index.html`, 182 linhas)
+### Passo 144 — `js/98-app.js` (era `app/index.html`, 189 linhas)
 
 ```text
 Crie js/98-app.js. Ele faz: Mini SK.
 No app original ele tinha estas funções/partes: desligar, rol.
-Ele usa o que já foi criado em: js/10-00c-ferr-dentro.js, js/15-conta.js, js/20-fs.js, js/25-zip.js, js/30-highlight.js, js/35-editor.js, js/40-tree.js, js/45-preview.js, js/50-tsx.js, js/55-search.js, js/60-ai.js, js/65-80b-web.js, js/70-gasto.js, js/75-81b-pronto.js, js/85-voz.js, js/90-ponte.js, js/91-checkpoints.js, js/92-terminal.js, js/93-86b-node.js, js/98-86h-node-extra.js, js/98-86i-node-rodar.js, js/94-86c-termux.js, js/95-86d-kits.js, js/98-86i-comandos-cb.js, js/97-86f-pasta-viva.js, js/98-86g-saude-pc.js, js/98-86h-navegador.js, js/98-86g-largura.js, js/98-base.js, js/98-ler.js, js/98-projetos.js, js/98-mensagens.js, js/98-92c-importar.js, js/98-91b-publicar.js, js/96-86e-atalhos.js, js/98-links.js, js/98-inventario.js, js/98-config.js, js/98-89b-cacador.js, js/98-github.js, js/98-91c-projetos-gh.js, js/98-acoes.js, js/98-nome-por-dentro.js, js/98-sk-banco.js, js/98-sk-banco-src.js, js/98-playground.js, js/98-conversa.js, js/98-fatiador.js, js/98-pwa.js, js/98-apk.js, js/98-96d-exe-minisk.js, js/98-96e-exe-python.js, js/98-selar.js, js/98-cofre-arquivo.js, js/98-guia-maikon.js, js/98-expo-core.js, js/98-96b-eas.js, js/98-plano-core.js, js/98-receita-core.js, js/98-96c-preparar.js, js/98-analise.js, js/98-97b-cacabug.js, js/98-97c-modularizar.js, js/98-97d-faxina.js, js/98-97f-faxina-pc.js, js/98-api.js, js/98-98b-rotas.js, js/98-98c-montar.js, js/98-98d-montar-painel.js, js/98-98e-tocar-mudar.js, js/98-98f-simular.js, js/98-87f-cofre-gh.js, js/98-lista.js, js/98-98g-tudo.js, js/98-98h-suas.js, js/98-oficina-motor.js, js/98-receitas-prontas.js, js/98-98i-oficina.js, js/98-98j-banco-playground.js, js/98-tabelas-apps-sql.js, js/98-banco.js, js/98-87b-esquema.js, js/98-banco-kit.js, js/98-87e-ligar.js, js/98-87c-ferramentas.js, js/98-87d-ferr-projeto.js, js/98-saldo-comum.js, js/98-voz-conversa.js, js/80-81c-saldo-voz.js, js/98-tema.js (pelo APP).
+Ele usa o que já foi criado em: js/10-00c-ferr-dentro.js, js/15-conta.js, js/20-fs.js, js/25-zip.js, js/30-highlight.js, js/35-editor.js, js/40-tree.js, js/45-preview.js, js/50-tsx.js, js/55-search.js, js/60-ai.js, js/65-80b-web.js, js/70-gasto.js, js/75-81b-pronto.js, js/85-voz.js, js/90-ponte.js, js/91-checkpoints.js, js/92-terminal.js, js/93-86b-node.js, js/98-86h-node-extra.js, js/98-86i-node-rodar.js, js/94-86c-termux.js, js/95-86d-kits.js, js/98-86i-comandos-cb.js, js/97-86f-pasta-viva.js, js/98-86g-saude-pc.js, js/98-86h-navegador.js, js/98-86g-largura.js, js/98-base.js, js/98-ler.js, js/98-projetos.js, js/98-mensagens.js, js/98-92c-importar.js, js/98-91b-publicar.js, js/96-86e-atalhos.js, js/98-links.js, js/98-inventario.js, js/98-config.js, js/98-89b-cacador.js, js/98-github.js, js/98-91c-projetos-gh.js, js/98-acoes.js, js/98-nome-por-dentro.js, js/98-sk-banco.js, js/98-sk-banco-src.js, js/98-playground.js, js/98-conversa.js, js/98-fatiador.js, js/98-pwa.js, js/98-apk.js, js/98-96d-exe-minisk.js, js/98-96e-exe-python.js, js/98-selar.js, js/98-cofre-arquivo.js, js/98-guia-maikon.js, js/98-expo-core.js, js/98-96b-eas.js, js/98-plano-core.js, js/98-receita-core.js, js/98-96c-preparar.js, js/98-analise.js, js/98-97b-cacabug.js, js/98-97c-modularizar.js, js/98-97d-faxina.js, js/98-97f-faxina-pc.js, js/98-api.js, js/98-98b-rotas.js, js/98-98c-montar.js, js/98-98d-montar-painel.js, js/98-98e-tocar-mudar.js, js/98-98f-simular.js, js/98-87f-cofre-gh.js, js/98-lista.js, js/98-98g-tudo.js, js/98-98h-suas.js, js/98-oficina-motor.js, js/98-receitas-prontas.js, js/98-receitas-leitor.js, js/98-receitas-guardar.js, js/98-98i-oficina.js, js/98-98j-banco-playground.js, js/98-98k-versao-pronta.js, js/98-junto-app-src.js, js/98-98l-juntar.js, js/98-tabelas-apps-sql.js, js/98-banco.js, js/98-87b-esquema.js, js/98-banco-kit.js, js/98-87e-ligar.js, js/98-87c-ferramentas.js, js/98-87d-ferr-projeto.js, js/98-saldo-comum.js, js/98-voz-conversa.js, js/80-81c-saldo-voz.js, js/98-99b-ia-flutuante.js, js/98-99c-criar-com-ia.js, js/98-tema.js (pelo APP).
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 138 — `js/98-navegador.js` (era `electron/navegador.html`, 69 linhas)
+### Passo 145 — `js/98-navegador.js` (era `electron/navegador.html`, 69 linhas)
 
 ```text
 Crie js/98-navegador.js. Ele faz: 🌐 Navegador — Mini SK.
@@ -1444,10 +1514,10 @@ No app original ele tinha estas funções/partes: historico, guardar, arrumar, b
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 139 — `js/99-app.js` e conferir
+### Passo 146 — `js/99-app.js` e conferir
 
 ```text
-Crie js/99-app.js: ele olha APP.modulos e monta o menu/abas com um botão para cada módulo. Depois, me mande o index.html atualizado com todos os <script src="js/…"> na ordem certa: js/00-core.js, js/10-00c-ferr-dentro.js, js/15-conta.js, js/20-fs.js, js/25-zip.js, js/30-highlight.js, js/35-editor.js, js/40-tree.js, js/45-preview.js, js/50-tsx.js, js/55-search.js, js/60-ai.js, js/65-80b-web.js, js/70-gasto.js, js/75-81b-pronto.js, js/80-81c-saldo-voz.js, js/85-voz.js, js/90-ponte.js, js/91-checkpoints.js, js/92-terminal.js, js/93-86b-node.js, js/94-86c-termux.js, js/95-86d-kits.js, js/96-86e-atalhos.js, js/97-86f-pasta-viva.js, js/98-86g-largura.js, js/98-86g-saude-pc.js, js/98-86h-navegador.js, js/98-86h-node-extra.js, js/98-86i-comandos-cb.js, js/98-86i-node-rodar.js, js/98-banco.js, js/98-links.js, js/98-87b-esquema.js, js/98-87c-ferramentas.js, js/98-87d-ferr-projeto.js, js/98-87e-ligar.js, js/98-87f-cofre-gh.js, js/98-inventario.js, js/98-config.js, js/98-89b-cacador.js, js/98-github.js, js/98-acoes.js, js/98-91b-publicar.js, js/98-91c-projetos-gh.js, js/98-playground.js, js/98-92c-importar.js, js/98-conversa.js, js/98-fatiador.js, js/98-pwa.js, js/98-apk.js, js/98-96b-eas.js, js/98-96c-preparar.js, js/98-96d-exe-minisk.js, js/98-96e-exe-python.js, js/98-analise.js, js/98-97b-cacabug.js, js/98-97c-modularizar.js, js/98-97d-faxina.js, js/98-97f-faxina-pc.js, js/98-api.js, js/98-98c-montar.js, js/98-98d-montar-painel.js, js/98-98e-tocar-mudar.js, js/98-98f-simular.js, js/98-98g-tudo.js, js/98-98h-suas.js, js/98-98i-oficina.js, js/98-sk-banco.js, js/98-98j-banco-playground.js, js/98-banco-kit.js, js/98-cofre-arquivo.js, js/98-expo-core.js, js/98-ferr-embutidas.js, js/98-guia-maikon.js, js/98-analise.js, js/98-comparar.js, js/98-nome-por-dentro.js, js/98-oficina-motor.js, js/98-base.js, js/98-ler.js, js/98-projetos.js, js/98-mensagens.js, js/98-plano-core.js, js/98-receita-core.js, js/98-receitas-prontas.js, js/98-saldo-comum.js, js/98-selar.js, js/98-sk-banco-src.js, js/98-comparador.js, js/98-corretor.js, js/98-faxina.js, js/98-laboratorio.js, js/98-lista.js, js/98-organizador.js, js/98-tabelas-apps-sql.js, js/98-voz-conversa.js, js/98-tema.js, js/98-faxina.js, js/98-ponte.js, js/98-terminal.js, js/98-saude.js, js/98-voz.js, js/98-preload-nav.js, js/98-preload.js, js/98-98b-rotas.js, js/98-banco-neon.js, js/98-analisador-v2.js, js/98-analisador.js, js/98-caca-sql.js, js/98-cofre-config.js, js/98-colecionador-codigo.js, js/98-comandos-termux.js, js/98-conversor-imagem.js, js/98-desmontador-backup.js, js/98-destravar-html.js, js/98-detector-api.js, js/98-divisor-html.js, js/98-juntador-plus.js, js/98-juntador.js, js/98-leitor-universal.js, js/98-monica-guia.js, js/98-monica-passo.js, js/98-monta-projeto.js, js/98-montador-modulos.js, js/98-oficina-processo.js, js/98-procurar-substituir.js, js/98-raio-x-pasta.js, js/98-receitas-prontas.js, js/98-sem-chiclete.js, js/98-tsx-para-html.js, js/98-dissecador.js, js/98-dividir-juntar.js, js/98-laboratorio-visual.js, js/98-mapeador.js, js/98-meu-projeto.js, js/98-passo-a-passo-neon.js, js/98-app.js, js/98-navegador.js, js/99-app.js.
+Crie js/99-app.js: ele olha APP.modulos e monta o menu/abas com um botão para cada módulo. Depois, me mande o index.html atualizado com todos os <script src="js/…"> na ordem certa: js/00-core.js, js/10-00c-ferr-dentro.js, js/15-conta.js, js/20-fs.js, js/25-zip.js, js/30-highlight.js, js/35-editor.js, js/40-tree.js, js/45-preview.js, js/50-tsx.js, js/55-search.js, js/60-ai.js, js/65-80b-web.js, js/70-gasto.js, js/75-81b-pronto.js, js/80-81c-saldo-voz.js, js/85-voz.js, js/90-ponte.js, js/91-checkpoints.js, js/92-terminal.js, js/93-86b-node.js, js/94-86c-termux.js, js/95-86d-kits.js, js/96-86e-atalhos.js, js/97-86f-pasta-viva.js, js/98-86g-largura.js, js/98-86g-saude-pc.js, js/98-86h-navegador.js, js/98-86h-node-extra.js, js/98-86i-comandos-cb.js, js/98-86i-node-rodar.js, js/98-banco.js, js/98-links.js, js/98-87b-esquema.js, js/98-87c-ferramentas.js, js/98-87d-ferr-projeto.js, js/98-87e-ligar.js, js/98-87f-cofre-gh.js, js/98-inventario.js, js/98-config.js, js/98-89b-cacador.js, js/98-github.js, js/98-acoes.js, js/98-91b-publicar.js, js/98-91c-projetos-gh.js, js/98-playground.js, js/98-92c-importar.js, js/98-conversa.js, js/98-fatiador.js, js/98-pwa.js, js/98-apk.js, js/98-96b-eas.js, js/98-96c-preparar.js, js/98-96d-exe-minisk.js, js/98-96e-exe-python.js, js/98-analise.js, js/98-97b-cacabug.js, js/98-97c-modularizar.js, js/98-97d-faxina.js, js/98-97f-faxina-pc.js, js/98-api.js, js/98-98c-montar.js, js/98-98d-montar-painel.js, js/98-98e-tocar-mudar.js, js/98-98f-simular.js, js/98-98g-tudo.js, js/98-98h-suas.js, js/98-98i-oficina.js, js/98-sk-banco.js, js/98-98j-banco-playground.js, js/98-98k-versao-pronta.js, js/98-98l-juntar.js, js/98-99b-ia-flutuante.js, js/98-99c-criar-com-ia.js, js/98-banco-kit.js, js/98-cofre-arquivo.js, js/98-expo-core.js, js/98-ferr-embutidas.js, js/98-guia-maikon.js, js/98-junto-app-src.js, js/98-analise.js, js/98-comparar.js, js/98-nome-por-dentro.js, js/98-oficina-motor.js, js/98-base.js, js/98-ler.js, js/98-projetos.js, js/98-mensagens.js, js/98-plano-core.js, js/98-receita-core.js, js/98-receitas-guardar.js, js/98-receitas-leitor.js, js/98-receitas-prontas.js, js/98-saldo-comum.js, js/98-selar.js, js/98-sk-banco-src.js, js/98-comparador.js, js/98-corretor.js, js/98-faxina.js, js/98-laboratorio.js, js/98-lista.js, js/98-organizador.js, js/98-tabelas-apps-sql.js, js/98-voz-conversa.js, js/98-tema.js, js/98-faxina.js, js/98-ponte.js, js/98-terminal.js, js/98-saude.js, js/98-voz.js, js/98-preload-nav.js, js/98-preload.js, js/98-98b-rotas.js, js/98-banco-neon.js, js/98-analisador-v2.js, js/98-analisador.js, js/98-caca-sql.js, js/98-cofre-config.js, js/98-colecionador-codigo.js, js/98-comandos-termux.js, js/98-conversor-imagem.js, js/98-desmontador-backup.js, js/98-destravar-html.js, js/98-detector-api.js, js/98-divisor-html.js, js/98-juntador-plus.js, js/98-juntador.js, js/98-leitor-universal.js, js/98-monica-guia.js, js/98-monica-passo.js, js/98-monta-projeto.js, js/98-montador-modulos.js, js/98-oficina-processo.js, js/98-procurar-substituir.js, js/98-raio-x-pasta.js, js/98-receitas-prontas.js, js/98-sem-chiclete.js, js/98-tsx-para-html.js, js/98-dissecador.js, js/98-dividir-juntar.js, js/98-laboratorio-visual.js, js/98-mapeador.js, js/98-meu-projeto.js, js/98-passo-a-passo-neon.js, js/98-app.js, js/98-navegador.js, js/99-app.js.
 ```
 
 ## 5. Conferir no final

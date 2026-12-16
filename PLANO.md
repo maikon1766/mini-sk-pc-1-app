@@ -1,22 +1,22 @@
 # 📋 Plano do projeto: mini-sk-pc (1)
 
-_Gerado em 13/12/2026, 11:09:51 — sem IA, lendo os arquivos._
+_Gerado em 16/12/2026, 15:55:59 — sem IA, lendo os arquivos._
 
 ## 📊 Visão geral
 | Item | Valor |
 |---|---|
-| Arquivos | 158 |
-| Linhas | 35.935 |
+| Arquivos | 165 |
+| Linhas | 36.672 |
 | Telas/páginas | 33 |
 | Rotas do backend | 3 |
 | Chamadas do app | 1 |
 | Tabelas do banco | 0 |
 | Variáveis de ambiente | 10 |
 
-**Linguagens:** JavaScript (113), HTML (33), Outros (3), Markdown (3), Imagem (2), JSON (2), YAML (1), CSS (1)
+**Linguagens:** JavaScript (120), HTML (33), Outros (3), Markdown (3), Imagem (2), JSON (2), YAML (1), CSS (1)
 
 ## 💡 O que fazer (em ordem)
-1. 🧹 Tirar a Replit de 34 arquivo(s) (🏗️ Preparar → Fazer tudo)
+1. 🧹 Tirar a Replit de 35 arquivo(s) (🏗️ Preparar → Fazer tudo)
 2. 🖥️ O projeto tem backend próprio: para funcionar fora da Replit ele precisa ficar ligado num servidor (Render, Railway, Vercel) ou virar funções
 3. 🔐 Criar um .env.example com: BASE_PATH, DADOS_EM, FAXINA_CODIGO, FAXINA_PORTA, GITHUB_STEP_SUMMARY, LOCALAPPDATA, PONTE_BASE, PONTE_CODIGO, PONTE_PORTA, TESTE_SAIR (os valores você coloca no servidor, nunca no código)
 
@@ -195,6 +195,7 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 - app/js/97d-faxina.js
 - app/js/98g-tudo.js
 - app/js/98i-oficina.js
+- app/js/99c-criar-com-ia.js
 - app/js/lib/expo-core.js
 - app/js/lib/ferr-embutidas.js
 - app/js/lib/guia-maikon.js
@@ -282,12 +283,15 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  │  ├─ ferr-embutidas.js
 │  │  │  ├─ guia-maikon.js
 │  │  │  ├─ jszip.min.js
+│  │  │  ├─ junto-app-src.js
 │  │  │  ├─ nacl-fast.min.js
 │  │  │  ├─ nome-por-dentro.js
 │  │  │  ├─ oficina-motor.js
 │  │  │  ├─ plano-core.js
 │  │  │  ├─ ponte-termux.cjs.txt
 │  │  │  ├─ receita-core.js
+│  │  │  ├─ receitas-guardar.js
+│  │  │  ├─ receitas-leitor.js
 │  │  │  ├─ receitas-prontas.js
 │  │  │  ├─ saldo-comum.js
 │  │  │  ├─ selar.js
@@ -365,7 +369,11 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  ├─ 98h-suas.js
 │  │  ├─ 98i-oficina.js
 │  │  ├─ 98j-banco-playground.js
+│  │  ├─ 98k-versao-pronta.js
+│  │  ├─ 98l-juntar.js
 │  │  ├─ 99-app.js
+│  │  ├─ 99b-ia-flutuante.js
+│  │  ├─ 99c-criar-com-ia.js
 │  │  └─ tema.js
 │  ├─ 📁 lib/
 │  │  └─ jszip.min.js

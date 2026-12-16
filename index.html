@@ -39,7 +39,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-      addEventListener('load', function () { (function(){return new Promise(function(){})})('service-worker.js').catch(function (e) { console.warn('Service worker:', e); }); });
+      addEventListener('load', function () { navigator.serviceWorker.register('service-worker.js').catch(function (e) { console.warn('Service worker:', e); }); });
     }
   </script>
   <!-- PWA:fim -->
@@ -56,7 +56,7 @@
   "n": "Mini SK",
   "d": "",
   "u": "app/index.html",
-  "i": "app/icons/icon.svg",
+  "i": "app/icons/icon-192.png",
   "e": "",
   "c": "hsl(241 62% 48%)",
   "l": "MS"
